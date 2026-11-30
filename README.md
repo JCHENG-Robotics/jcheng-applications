@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-11-29. Version 0.1.0.
+> Status: **Experimental** as of 2026-11-30. Version 0.1.0.
 > Admission plus a task-orchestration core: recipe validation, deterministic
 > planning, a fail-closed runner over an abstract gateway port, an M2 read-only
 > transport and an M3 supervised `run` against a mock gateway. The shared
@@ -182,7 +182,7 @@ authorization session; a violation refuses before any gateway call.
 | Claim | Status | Evidence |
 |---|---|---|
 | Repository gate, document set, unit and integration tests pass | Verified (L0/L1, 2026-11-30) | `scripts/check_repo_gate.sh`; `python3 -m pytest -q` (218 passed, 5 skipped); `python3 -m pytest tests/integration -q` (32 passed) |
-| Capability manifest, recipes and tests pin `jcheng-interfaces` v0.5.0 (`>=0.5,<0.6`) and its contract hash | Verified (L0/L1, 2026-11-29) | `capability.yaml`; `tests/test_contract.py`; `docs/INTEGRATION.md` |
+| Capability manifest, recipes and tests pin `jcheng-interfaces` v0.5.0 (`>=0.5,<0.6`) and its contract hash | Verified (L0/L1, 2026-11-30) | `capability.yaml`; `tests/test_contract.py`; `docs/INTEGRATION.md` |
 | Offline ArmPi Ultra × ore_sorting reference: pinned device snapshot and scenario requirements, capability match, deterministic plan, mock lease/stop, synthetic samples | Verified (L2, 2026-11-28) | `tests/integration/test_armpi_ore_sorting_reference.py`; `docs/REFERENCE_INTEGRATION.md` |
 | Eight-case mock ore-sorting task: normal, no-target, unreachable, grasp-failure, timeout, authorization-failure, stop-request and capability-unmet classifications, one stop on failure, PASS/FAIL/INCONCLUSIVE benchmark discrimination | Verified (L2, 2026-11-28) | `tests/integration/test_ore_sorting_mock_task.py`; `docs/ORE_SORTING_MOCK_TASK.md` |
 | Recipes are validated against the pinned contract, scopes and per-kind payload rules | Verified (L1, 2026-11-26) | `tests/test_recipe.py` |

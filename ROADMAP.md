@@ -1,6 +1,6 @@
 # jcheng-applications roadmap
 
-> Status: **v0.1.0** as of 2026-11-29. The offline orchestration core and the
+> Status: **v0.1.0** as of 2026-11-30. The offline orchestration core and the
 > M2 read-only transport are complete and CI-green. M3 supervised execution is
 > complete **on the mock** (L3: real gateway process + MockStack); the deployed
 > gateway and hardware remain M4. The task-engine design is **In progress** in
@@ -19,7 +19,7 @@
 | Item | State | Evidence |
 |---|---|---|
 | Admission manifest (`capability.yaml`) | Complete (2026-11-26) | `capability.yaml`; `tests/test_contract.py` |
-| Contract pin (`jcheng-interfaces` v0.5.0; `>=0.5,<0.6`) | Complete (2026-11-29) | `capability.yaml`; `tests/test_contract.py`; `docs/INTEGRATION.md` |
+| Contract pin (`jcheng-interfaces` v0.5.0; `>=0.5,<0.6`) | Complete (2026-11-30) | `capability.yaml`; `tests/test_contract.py`; `docs/INTEGRATION.md` |
 | Offline ArmPi Ultra × ore_sorting reference | Complete, offline/synthetic (2026-11-28) | `scripts/armpi_ore_sorting_reference.py`; `tests/integration/test_armpi_ore_sorting_reference.py`; `docs/REFERENCE_INTEGRATION.md` |
 | Eight-case mock ore-sorting task and acceptance gates | Complete, mock/L2 (2026-11-28) | `scripts/ore_sorting_mock_task.py`; `tests/integration/test_ore_sorting_mock_task.py`; `docs/ORE_SORTING_MOCK_TASK.md` |
 | Recipe model, validation and deterministic planning | Complete (2026-11-26) | `src/jcheng_applications/model.py`; `tests/test_recipe.py` |
