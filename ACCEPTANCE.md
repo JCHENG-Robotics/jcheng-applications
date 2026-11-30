@@ -1,13 +1,14 @@
 # Acceptance report — jcheng-applications
 
-> Status: **pass** as of 2026-11-26 for v0.1.0, limited to the offline/mock/L3
+> Status: **pass** as of 2026-11-30 for v0.1.0, limited to the offline/mock/L3
 > scope.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: repository scaffold, offline orchestration core, M2 read-only transport,
-> M3 supervised run against the real system mock gateway, and the S3
-> branch/tree/WAITING/derived-plan features, plus client-side stop-confirmation
-> receipts (S1/S2 only; physical stop never claimed) and a read-only run-record
-> audit.
+> M3 supervised run against the real system mock gateway, the S3
+> branch/tree/WAITING/derived-plan features, client-side stop-confirmation
+> receipts (S1/S2 only; physical stop never claimed), a read-only run-record
+> audit, the v0.3.0 contract pin, the offline ArmPi Ultra × ore_sorting
+> reference and the eight-case mock ore-sorting task with acceptance gates.
 > No hardware is used, no deployed gateway is contacted and no robot motion is
 > claimed.
 
@@ -15,9 +16,12 @@
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local, 2026-11-26 |
-| Unit tests (with tree extra) | `python3 -m pytest -q` | L1 | pass (208 tests) | `tests/` |
-| Unit tests (default extras) | `python3 -m pytest -q` | L1 | pass (186 passed, 5 skipped) | `tests/` |
+| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local, 2026-11-30 |
+| Unit tests (with tree extra) | `python3 -m pytest -q` | L1 | pass (218 passed, 5 skipped) | `tests/` |
+| Offline integration tests | `python3 -m pytest tests/integration -q` | L1/L2 | pass (32 tests) | `tests/integration/` |
+| Contract pin | `tests/test_contract.py` against `jcheng-interfaces` v0.3.0 | L0/L1 | pass (manifest, recipes and tests use `>=0.3,<0.4` and the v0.3.0 hash) | `capability.yaml`; `tests/test_contract.py` |
+| Offline ArmPi Ultra × ore_sorting reference | `tests/integration/test_armpi_ore_sorting_reference.py` | L2 | pass (pinned device/scenario artifacts, capability match, plan, mock lease/stop, synthetic samples) | `docs/REFERENCE_INTEGRATION.md` |
+| Eight-case mock ore-sorting task | `tests/integration/test_ore_sorting_mock_task.py` | L2 | pass (8/8 expected classifications, one-stop failures, benchmark PASS/FAIL/INCONCLUSIVE discrimination) | `docs/ORE_SORTING_MOCK_TASK.md` |
 | Offline runner against a fake gateway | `pytest -q tests/test_runner.py` | L2 | pass | `tests/test_runner.py` |
 | M2 read-only transport | loopback mock gateway | L2 | pass (GET only, no retry, contract mismatch refusal) | `evidence/20261126_m2_transport/` |
 | M3 supervised run | real `jcheng-system` mock gateway + `MockStack` | L3 | pass (lease, idempotency, persisted hash-chained record) | `evidence/20261126_m3_supervised/` |
@@ -35,7 +39,10 @@
 
 | Claim | Level | Evidence |
 |---|---|---|
-| The manifest declares `hardware_access: none`, pins the v0.1.0 contract hash and has no runtime surface | L0 | `capability.yaml`; `tests/test_contract.py` |
+| The manifest declares `hardware_access: none`, pins the v0.3.0 contract hash and has no runtime surface | L0 | `capability.yaml`; `tests/test_contract.py` |
+| The offline ArmPi reference validates a pinned device snapshot and scenario requirements pair, matches required capabilities and produces a deterministic plan with synthetic mock execution | L2 | `tests/integration/test_armpi_ore_sorting_reference.py`; `docs/REFERENCE_INTEGRATION.md` |
+| The eight-case mock task classifies normal, no-target, unreachable, grasp-failure, timeout, authorization-failure, stop-request and capability-unmet cases as expected, with one stop on failure and no success claim outside `normal` | L2 | `tests/integration/test_ore_sorting_mock_task.py`; `docs/ORE_SORTING_MOCK_TASK.md` |
+| The benchmark CLI distinguishes PASS, FAIL and INCONCLUSIVE using explicitly synthetic test thresholds; the observed suite stays inconclusive | L2 | `tests/integration/test_ore_sorting_mock_task.py` |
 | Recipes validate deterministically and plans produce stable idempotency keys | L1 | `tests/test_recipe.py` |
 | The runner refuses missing authorization, scope gaps, contract mismatch, non-`ARMED_IDLE` safety and missing lease before submitting | L2 | `tests/test_runner.py` |
 | A failed, timed-out, unknown or unverified step requests one stop and is never retried | L2 | `tests/test_runner.py` |
@@ -53,6 +60,9 @@
 
 | Item | Reason | Risk |
 |---|---|---|
+| ArmPi reach, payload, gripper aperture and camera resolution | Match is `matched_with_unverified`; only DOF is matched | The offline reference cannot claim the cell meets the scenario |
+| Cross-repo artifact contract and capability vocabulary | `jcheng.device_snapshot.v1` / `jcheng.scenario_requirements.v1` and the capability IDs are not converged | The reference is a local fixture pair, not a stable ecosystem interface |
+| Ore-sorting task evaluation | `task_evaluation.evaluated: false`; no real data or business threshold | Mock classifications and benchmark discrimination are not a task-accuracy result |
 | Deployed `armpi_debug_gateway` C1–C5 | Not probed | M4 cannot start until the deployed gateway repeats the contract |
 | Hardware execution | No L5 session | No real-arm or chassis claim |
 | Named/gripper facts | Requires a `jcheng-interfaces` proposal | Gripper-dependent branches cannot be expressed yet |
@@ -64,6 +74,8 @@
 ## 4. Limitations
 
 - v0.1.0 is an offline/mock application. It is not used by the running robot.
+- The ArmPi reference and the eight-case task are synthetic and offline; they
+  make no hardware, deployment, grasp-accuracy or scenario-acceptance claim.
 - The deployed gateway and hardware remain M4; no L5 claim is made.
 - The tree engine is opt-in; the default is the linear engine.
 - A completion claim always depends on the gateway's `bus_verified` value.

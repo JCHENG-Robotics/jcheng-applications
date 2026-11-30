@@ -324,7 +324,7 @@ code is non-zero.
 ## 9. Tests and gate
 
 ```bash
-python3 -m pytest tests/integration -q   # 23 offline tests
+python3 -m pytest tests/integration -q   # 32 offline tests
 python3 -m pytest -q                     # full repository suite
 bash scripts/check_repo_gate.sh          # document set, links, secrets, tests
 ```

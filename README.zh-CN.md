@@ -2,11 +2,13 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-11-26。版本 0.1.0。
+> 状态：**实验性**，2026-11-29。版本 0.1.0。
 > 准入骨架加任务编排核心：配方校验、确定性规划、面向抽象网关端口的失败关闭
 > 运行器、M2 只读传输，以及 M3 面向 mock 网关的受监督 `run`。共享执行核心
 > 已抽取；M1.5 py_trees 引擎与独立 Run Supervisor 作为可选 `--engine tree`
 > 提供。S3 v0 的声明分支与三值选择器在两个引擎上都使用位置索引 arm 事实。
+> 契约固定到 `jcheng-interfaces` v0.3.0。离线 ArmPi Ultra × ore_sorting
+> 参考集成，以及带验收门禁的八用例 mock 选矿任务，全部在回环 mock 网关上运行。
 > 默认仍是 linear。不使用硬件，也不在机器人上运行。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
 
@@ -50,6 +52,8 @@ jcheng-applications/
 │   ├── ARCHITECTURE.md             # 平面、组件与运行状态机
 │   ├── INTEGRATION.md              # 网关契约、准入与失败语义
 │   ├── RECIPES.md                  # 配方格式、步骤、幂等与授权
+│   ├── REFERENCE_INTEGRATION.md    # 固定产物参考集成与单元匹配
+│   ├── ORE_SORTING_MOCK_TASK.md    # mock 网关上的八用例合成任务
 │   ├── TASK_ENGINE.md              # 设计：树执行器、监督器与策略选择
 │   └── M1_5_VALIDATION.md          # py_trees 隔离技术验证报告
 ├── recipes/
@@ -67,7 +71,7 @@ jcheng-applications/
 │   ├── tree/                       # 可选 py_trees 引擎 + 独立 Run Supervisor
 │   ├── runner.py                   # 基于共享核心的失败关闭线性运行器
 │   └── cli.py                      # validate/plan/check/run 命令行
-├── tests/                          # 契约、配方、传输、租约与受监督运行测试
+├── tests/                          # 契约、配方、传输、租约、树、受监督运行与离线集成测试
 ├── scripts/check_repo_gate.sh      # 仓库门禁（本地与 CI）
 ├── scripts/m1_5_pytrees_probe.py   # 候选运行时隔离探针（不是运行时依赖）
 ├── evidence/20261126_scaffold/     # M0/M1 证据记录
@@ -160,7 +164,10 @@ DDS，也不自行执行运动。退出码：0 `SUCCEEDED`，1 `FAILED`/`ABORTED
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁、文档集与单元测试通过 | 已验证（L0/L1，2026-11-26） | `evidence/20261126_scaffold/`；`scripts/check_repo_gate.sh` |
+| 仓库门禁、文档集、单元与集成测试通过 | 已验证（L0/L1，2026-11-30） | `scripts/check_repo_gate.sh`；`python3 -m pytest -q`（218 通过，5 跳过）；`python3 -m pytest tests/integration -q`（32 通过） |
+| 准入清单、配方与测试固定 `jcheng-interfaces` v0.3.0（`>=0.3,<0.4`）及其契约哈希 | 已验证（L0/L1，2026-11-29） | `capability.yaml`；`tests/test_contract.py`；`docs/INTEGRATION.md` |
+| 离线 ArmPi Ultra × ore_sorting 参考：固定设备快照与场景需求、能力匹配、确定性计划、mock 租约/停止、合成样本 | 已验证（L2，2026-11-28） | `tests/integration/test_armpi_ore_sorting_reference.py`；`docs/REFERENCE_INTEGRATION.md` |
+| 八用例 mock 选矿任务：normal、no-target、unreachable、grasp-failure、timeout、authorization-failure、stop-request 与 capability-unmet 分类，失败时一次停止，PASS/FAIL/INCONCLUSIVE 基准区分 | 已验证（L2，2026-11-28） | `tests/integration/test_ore_sorting_mock_task.py`；`docs/ORE_SORTING_MOCK_TASK.md` |
 | 配方按固定契约、作用域与各 kind 载荷规则校验 | 已验证（L1，2026-11-26） | `tests/test_recipe.py` |
 | 计划确定，幂等键与运行绑定 | 已验证（L1，2026-11-26） | `tests/test_recipe.py`；`src/jcheng_applications/model.py` |
 | 运行器在提交任何内容前拒绝缺失授权、作用域不足、契约不匹配、非 `ARMED_IDLE` 安全状态与缺失租约 | 已验证（L2，2026-11-26） | `tests/test_runner.py` |
