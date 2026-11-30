@@ -8,6 +8,9 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Adopted `jcheng-interfaces` v0.2.0 and then v0.3.0: the capability manifest,
+  gateway contract constants, recipes and tests pin `>=0.3,<0.4` and the v0.3.0
+  contract hash. No runtime or behaviour change.
 - Mock task provenance: samples carry `scenario_id`/`scenario_version`/
   `evaluation_id`; the summary carries `scenario_requirements`,
   `repository_shas`, `artifact_valid`, `capability_satisfied` and `cell_roles`.
