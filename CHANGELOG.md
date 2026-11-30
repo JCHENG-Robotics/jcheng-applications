@@ -8,6 +8,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Adopted `jcheng-interfaces` v0.5.0 (2026-11-30): the capability manifest,
+  gateway contract constants, recipes and tests move to `>=0.5,<0.6` and the
+  v0.5.0 contract hash. The gateway `ContractVersion` minor moves 2 -> 5 so it
+  matches the system's v0.5.0 pin. No runtime or behaviour change.
 - Adopted `jcheng-interfaces` v0.2.0 and then v0.3.0: the capability manifest,
   gateway contract constants, recipes and tests pin `>=0.3,<0.4` and the v0.3.0
   contract hash. No runtime or behaviour change.
