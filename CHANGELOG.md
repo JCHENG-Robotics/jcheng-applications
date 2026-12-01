@@ -8,6 +8,10 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Adopted `jcheng-interfaces` v0.6.0 (2026-12-01): the capability manifest,
+  gateway contract constants, recipes and tests move to `>=0.6,<0.7` and the
+  v0.6.0 contract hash. v0.6.0 adds the `ethernet_arm` kind to
+  `robot-profile.v2`; no other IDL or behaviour change. No runtime change.
 - Adopted `jcheng-interfaces` v0.5.0 (2026-11-30): the capability manifest,
   gateway contract constants, recipes and tests move to `>=0.5,<0.6` and the
   v0.5.0 contract hash. The gateway `ContractVersion` minor moves 2 -> 5 so it

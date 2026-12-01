@@ -69,7 +69,7 @@ def check_contract(contract: ContractInfo) -> None:
         raise GatewayProtocolError(
             "contract: deployed identity is "
             f"{contract.major}.{contract.minor}.{contract.patch} "
-            f"{contract.contract_hash}, expected 0.1.x with the pinned hash"
+            f"{contract.contract_hash}, expected 0.6.x with the pinned hash"
         )
     if not contract.profile_hash.strip():
         raise GatewayProtocolError("contract: profile_hash is empty")
