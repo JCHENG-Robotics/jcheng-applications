@@ -7,7 +7,7 @@
 > 运行器、M2 只读传输，以及 M3 面向 mock 网关的受监督 `run`。共享执行核心
 > 已抽取；M1.5 py_trees 引擎与独立 Run Supervisor 作为可选 `--engine tree`
 > 提供。S3 v0 的声明分支与三值选择器在两个引擎上都使用位置索引 arm 事实。
-> 契约固定到 `jcheng-interfaces` v0.5.0。离线 ArmPi Ultra × ore_sorting
+> 契约固定到 `jcheng-interfaces` v0.6.0。离线 ArmPi Ultra × ore_sorting
 > 参考集成，以及带验收门禁的八用例 mock 选矿任务，全部在回环 mock 网关上运行。
 > 默认仍是 linear。不使用硬件，也不在机器人上运行。
 > 本文为英文主文档的中文对照；如有歧义，以英文版为准。
@@ -165,7 +165,7 @@ DDS，也不自行执行运动。退出码：0 `SUCCEEDED`，1 `FAILED`/`ABORTED
 | 声明 | 状态 | 证据 |
 |---|---|---|
 | 仓库门禁、文档集、单元与集成测试通过 | 已验证（L0/L1，2026-11-30） | `scripts/check_repo_gate.sh`；`python3 -m pytest -q`（218 通过，5 跳过）；`python3 -m pytest tests/integration -q`（32 通过） |
-| 准入清单、配方与测试固定 `jcheng-interfaces` v0.5.0（`>=0.5,<0.6`）及其契约哈希 | 已验证（L0/L1，2026-11-30） | `capability.yaml`；`tests/test_contract.py`；`docs/INTEGRATION.md` |
+| 准入清单、配方与测试固定 `jcheng-interfaces` v0.6.0（`>=0.6,<0.7`）及其契约哈希 | 已验证（L0/L1，2026-11-30） | `capability.yaml`；`tests/test_contract.py`；`docs/INTEGRATION.md` |
 | 离线 ArmPi Ultra × ore_sorting 参考：固定设备快照与场景需求、能力匹配、确定性计划、mock 租约/停止、合成样本 | 已验证（L2，2026-11-28） | `tests/integration/test_armpi_ore_sorting_reference.py`；`docs/REFERENCE_INTEGRATION.md` |
 | 八用例 mock 选矿任务：normal、no-target、unreachable、grasp-failure、timeout、authorization-failure、stop-request 与 capability-unmet 分类，失败时一次停止，PASS/FAIL/INCONCLUSIVE 基准区分 | 已验证（L2，2026-11-28） | `tests/integration/test_ore_sorting_mock_task.py`；`docs/ORE_SORTING_MOCK_TASK.md` |
 | 配方按固定契约、作用域与各 kind 载荷规则校验 | 已验证（L1，2026-11-26） | `tests/test_recipe.py` |

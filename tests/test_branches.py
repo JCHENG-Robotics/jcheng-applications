@@ -47,7 +47,7 @@ def _auth() -> Authorization:
 def _contract() -> ContractInfo:
     return ContractInfo(
         major=0,
-        minor=5,
+        minor=6,
         patch=0,
         contract_hash=CONTRACT_HASH,
         profile_hash="profile-s3",

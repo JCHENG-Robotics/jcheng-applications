@@ -226,7 +226,7 @@ class ReadOnlyGateway:
             raise GatewayContractMismatch(
                 "contract: deployed identity is "
                 f"{contract.major}.{contract.minor}.{contract.patch} "
-                f"{contract.contract_hash}, expected 0.1.x with the pinned hash"
+                f"{contract.contract_hash}, expected 0.6.x with the pinned hash"
             )
         safety = self.safety()
         ready = safety.state == "ARMED_IDLE" and not safety.stop_latched
