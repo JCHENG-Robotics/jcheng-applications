@@ -1,6 +1,6 @@
 # Acceptance report — jcheng-applications
 
-> Status: **pass** as of 2026-11-30 for v0.1.0, limited to the offline/mock/L3
+> Status: **pass** as of 2026-12-01 for v0.1.0, limited to the offline/mock/L3
 > scope.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: repository scaffold, offline orchestration core, M2 read-only transport,
@@ -16,7 +16,7 @@
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local, 2026-11-30 |
+| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local, 2026-12-01 |
 | Unit tests (with tree extra) | `python3 -m pytest -q` | L1 | pass (218 passed, 5 skipped) | `tests/` |
 | Offline integration tests | `python3 -m pytest tests/integration -q` | L1/L2 | pass (32 tests) | `tests/integration/` |
 | Contract pin | `tests/test_contract.py` against `jcheng-interfaces` v0.6.0 | L0/L1 | pass (manifest, recipes and tests use `>=0.6,<0.7` and the v0.6.0 hash) | `capability.yaml`; `tests/test_contract.py` |
