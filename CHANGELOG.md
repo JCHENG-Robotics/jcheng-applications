@@ -8,6 +8,11 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Adopted `jcheng-interfaces` v0.7.0 (2026-12-02): the capability manifest,
+  gateway contract constants, recipes and tests move to `>=0.7,<0.8` and the
+  v0.7.0 contract hash. v0.7.0 adds the `SERVO` motion kind and the optional
+  `ethernet_arm` backend control-mode/impedance fields; no runtime change for
+  this client.
 - Adopted `jcheng-interfaces` v0.6.0 (2026-12-01): the capability manifest,
   gateway contract constants, recipes and tests move to `>=0.6,<0.7` and the
   v0.6.0 contract hash. v0.6.0 adds the `ethernet_arm` kind to

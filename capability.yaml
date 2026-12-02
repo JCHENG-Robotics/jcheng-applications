@@ -17,8 +17,8 @@ schema_version: 1
 name: jcheng-applications
 version: 0.1.0
 contract:
-  interfaces: ">=0.6,<0.7"
-  contract_hash: "sha256:60e9afd29a19fcc67318350b92287a38aca8ec26da2e4d7a7f4e800eacef48cb"
+  interfaces: ">=0.7,<0.8"
+  contract_hash: "sha256:6919c4379548096dfa3b7e605d1ce1a79225f195e26a61b6cf1b9b14a7e2ebc0"
   system_api: ">=0.1,<0.2"
 safety:
   class: motion_source
