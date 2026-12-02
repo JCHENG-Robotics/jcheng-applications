@@ -10,7 +10,7 @@ version: 0.1.0
 description: >-
   Two-step offline example: approach a joint pose, then close the gripper.
   Placeholder values only; no calibrated target and no hardware authorization.
-contract_hash: "sha256:6919c4379548096dfa3b7e605d1ce1a79225f195e26a61b6cf1b9b14a7e2ebc0"
+contract_hash: "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3"
 scopes: [arm, gripper]
 steps:
   - name: approach

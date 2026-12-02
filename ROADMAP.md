@@ -8,7 +8,7 @@
 > Execution Core and added an opt-in py_trees engine with an independent Run
 > Supervisor. S3 v0 declared branches and a three-valued selector run on both
 > engines with positional arm facts; WAITING_FOR_OPERATOR and the derived-plan
-> guard are complete. The contract is pinned to `jcheng-interfaces` v0.7.0, and
+> guard are complete. The contract is pinned to `jcheng-interfaces` v0.8.0, and
 > an offline ArmPi Ultra × ore_sorting reference plus an eight-case mock
 > ore-sorting task with acceptance gates run over the loopback mock gateway.
 > The default remains linear and py_trees is an optional extra pending licence
@@ -19,7 +19,7 @@
 | Item | State | Evidence |
 |---|---|---|
 | Admission manifest (`capability.yaml`) | Complete (2026-11-26) | `capability.yaml`; `tests/test_contract.py` |
-| Contract pin (`jcheng-interfaces` v0.7.0; `>=0.7,<0.8`) | Complete (2026-12-01) | `capability.yaml`; `tests/test_contract.py`; `docs/INTEGRATION.md` |
+| Contract pin (`jcheng-interfaces` v0.8.0; `>=0.8,<0.9`) | Complete (2026-12-01) | `capability.yaml`; `tests/test_contract.py`; `docs/INTEGRATION.md` |
 | Offline ArmPi Ultra × ore_sorting reference | Complete, offline/synthetic (2026-11-28) | `scripts/armpi_ore_sorting_reference.py`; `tests/integration/test_armpi_ore_sorting_reference.py`; `docs/REFERENCE_INTEGRATION.md` |
 | Eight-case mock ore-sorting task and acceptance gates | Complete, mock/L2 (2026-11-28) | `scripts/ore_sorting_mock_task.py`; `tests/integration/test_ore_sorting_mock_task.py`; `docs/ORE_SORTING_MOCK_TASK.md` |
 | Recipe model, validation and deterministic planning | Complete (2026-11-26) | `src/jcheng_applications/model.py`; `tests/test_recipe.py` |
@@ -40,7 +40,7 @@
 | Milestone | Scope | State | Exit criterion | Evidence |
 |---|---|---|---|---|
 | M0 | Repository scaffold and admission manifest | Complete (2026-11-26) | The document set, gate and CI `applications-gate` pass; the manifest claims no runtime surface | `evidence/20261126_scaffold/` |
-| M1 | Offline orchestration core | Complete (2026-11-26) | Recipes validate against the pinned contract (currently v0.7.0); plans are deterministic; the runner refuses bad authorization, contract, safety and lease preconditions and never retries an indeterminate step; no transport exists | `src/jcheng_applications/`; `tests/test_recipe.py`, `tests/test_gateway.py`, `tests/test_runner.py` |
+| M1 | Offline orchestration core | Complete (2026-11-26) | Recipes validate against the pinned contract (currently v0.8.0); plans are deterministic; the runner refuses bad authorization, contract, safety and lease preconditions and never retries an indeterminate step; no transport exists | `src/jcheng_applications/`; `tests/test_recipe.py`, `tests/test_gateway.py`, `tests/test_runner.py` |
 | M1.5 | Isolated task-engine technical validation (parallel, does not gate M2) | Complete, opt-in (2026-11-26); licence review open | The Shared Execution Core is extracted and both drivers call it. The opt-in py_trees engine and independent Run Supervisor are built: one in-flight step, deadline/cancel/one-stop, L3 tree run, and an 11-case failure differential. The default remains linear; py_trees is an optional `tree` extra with the licence review open. T-C06 is verified: 12 cases produce an exact `RunReport` match | `src/jcheng_applications/tree/`; `tests/test_tree_runtime.py`; `tests/test_tree_regression.py`; `evidence/20261126_m1_5_tree/`; `evidence/20261126_t_c06/`; `docs/M1_5_VALIDATION.md` |
 | M2 | Read-only gateway client and admission | Complete (2026-11-26) | The client implements `GET /v1/health`, `/v1/contract`, `/v1/state` and `/v1/safety` with bounded timeouts, GET-only behavior, no retry and no fallback; contract-mismatch and unreachable refusal are tested against a loopback mock. CI `applications-gate` passed | `src/jcheng_applications/transport.py`; `tests/test_transport.py`; `evidence/20261126_m2_transport/`; [CI run 45748905495](https://github.com/JCHENG-Robotics/jcheng-applications/actions/runs/45748905495) |
 | M3 | Supervised execution of one recipe | Complete, mock/L3 (2026-11-26) | A session-bound run acquires and releases the system lease, submits one recipe with stable idempotency keys, honours stop and pre-emption, records S1/S2 stop confirmation when the gateway sends the optional R5 fields, produces a persisted hash-chained run report and a read-only `verify` audit; proven against the real `jcheng-system` gateway process with `MockStack` (L3), no robot. The deployed gateway still needs C1–C5 before M4, and `JOINT_STEP` is single-joint in the system profile | `src/jcheng_applications/write_transport.py`, `lease.py`, `runstore.py`, `supervised.py`; `evidence/20261126_m3_supervised/`; `tests/test_stop_confirmation.py` |
@@ -112,8 +112,8 @@ exercises this path on the mock without any workaround.
 
 ## Dependencies
 
-- `jcheng-interfaces` `>=0.7,<0.8`; contract hash
-  `sha256:6919c4379548096dfa3b7e605d1ce1a79225f195e26a61b6cf1b9b14a7e2ebc0`.
+- `jcheng-interfaces` `>=0.8,<0.9`; contract hash
+  `sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3`.
 - `jcheng-system` API `>=0.1,<0.2`; the gateway is the only robot-facing path
   and the system layer is the only origin of motion.
 - `jcheng-studio` owns the human-facing session authorization and diagnostics.
