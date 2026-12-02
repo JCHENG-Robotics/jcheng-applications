@@ -22,13 +22,13 @@ from typing import Any, Iterable, Mapping
 import yaml
 
 CONTRACT_HASH = (
-    "sha256:60e9afd29a19fcc67318350b92287a38aca8ec26da2e4d7a7f4e800eacef48cb"
+    "sha256:6919c4379548096dfa3b7e605d1ce1a79225f195e26a61b6cf1b9b14a7e2ebc0"
 )
-INTERFACES_RANGE = ">=0.6,<0.7"
+INTERFACES_RANGE = ">=0.7,<0.8"
 SYSTEM_API_RANGE = ">=0.1,<0.2"
 CONTRACT_VERSION: dict[str, Any] = {
     "major": 0,
-    "minor": 6,
+    "minor": 7,
     "patch": 0,
     "contract_hash": CONTRACT_HASH,
 }
@@ -756,7 +756,7 @@ def recipe_from_mapping(value: Any, *, source: str = "<mapping>") -> Recipe:
     if contract_hash != CONTRACT_HASH:
         _fail(
             f"{source}.contract_hash",
-            f"must equal the pinned v0.6.0 contract hash {CONTRACT_HASH}",
+            f"must equal the pinned v0.7.0 contract hash {CONTRACT_HASH}",
         )
 
     raw_scopes = _string_list(recipe["scopes"], f"{source}.scopes")

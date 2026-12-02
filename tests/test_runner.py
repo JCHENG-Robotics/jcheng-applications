@@ -69,7 +69,7 @@ def authorization(**overrides) -> Authorization:
 def contract(**overrides) -> ContractInfo:
     values = {
         "major": 0,
-        "minor": 6,
+        "minor": 7,
         "patch": 0,
         "contract_hash": CONTRACT_HASH,
         "profile_hash": "sha256:" + "b" * 64,
@@ -189,7 +189,7 @@ def test_command_is_a_contract_shaped_request() -> None:
     assert first["profile"] == "step"
     assert first["contract"] == {
         "major": 0,
-        "minor": 6,
+        "minor": 7,
         "patch": 0,
         "contract_hash": CONTRACT_HASH,
     }
