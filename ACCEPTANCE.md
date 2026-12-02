@@ -7,7 +7,7 @@
 > M3 supervised run against the real system mock gateway, the S3
 > branch/tree/WAITING/derived-plan features, client-side stop-confirmation
 > receipts (S1/S2 only; physical stop never claimed), a read-only run-record
-> audit, the v0.7.0 contract pin, the offline ArmPi Ultra × ore_sorting
+> audit, the v0.8.0 contract pin, the offline ArmPi Ultra × ore_sorting
 > reference and the eight-case mock ore-sorting task with acceptance gates.
 > No hardware is used, no deployed gateway is contacted and no robot motion is
 > claimed.
@@ -19,7 +19,7 @@
 | Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local, 2026-12-01 |
 | Unit tests (with tree extra) | `python3 -m pytest -q` | L1 | pass (218 passed, 5 skipped) | `tests/` |
 | Offline integration tests | `python3 -m pytest tests/integration -q` | L1/L2 | pass (32 tests) | `tests/integration/` |
-| Contract pin | `tests/test_contract.py` against `jcheng-interfaces` v0.7.0 | L0/L1 | pass (manifest, recipes and tests use `>=0.7,<0.8` and the v0.7.0 hash) | `capability.yaml`; `tests/test_contract.py` |
+| Contract pin | `tests/test_contract.py` against `jcheng-interfaces` v0.8.0 | L0/L1 | pass (manifest, recipes and tests use `>=0.8,<0.9` and the v0.8.0 hash) | `capability.yaml`; `tests/test_contract.py` |
 | Offline ArmPi Ultra × ore_sorting reference | `tests/integration/test_armpi_ore_sorting_reference.py` | L2 | pass (pinned device/scenario artifacts, capability match, plan, mock lease/stop, synthetic samples) | `docs/REFERENCE_INTEGRATION.md` |
 | Eight-case mock ore-sorting task | `tests/integration/test_ore_sorting_mock_task.py` | L2 | pass (8/8 expected classifications, one-stop failures, benchmark PASS/FAIL/INCONCLUSIVE discrimination) | `docs/ORE_SORTING_MOCK_TASK.md` |
 | Offline runner against a fake gateway | `pytest -q tests/test_runner.py` | L2 | pass | `tests/test_runner.py` |
@@ -39,7 +39,7 @@
 
 | Claim | Level | Evidence |
 |---|---|---|
-| The manifest declares `hardware_access: none`, pins the v0.7.0 contract hash and has no runtime surface | L0 | `capability.yaml`; `tests/test_contract.py` |
+| The manifest declares `hardware_access: none`, pins the v0.8.0 contract hash and has no runtime surface | L0 | `capability.yaml`; `tests/test_contract.py` |
 | The offline ArmPi reference validates a pinned device snapshot and scenario requirements pair, matches required capabilities and produces a deterministic plan with synthetic mock execution | L2 | `tests/integration/test_armpi_ore_sorting_reference.py`; `docs/REFERENCE_INTEGRATION.md` |
 | The eight-case mock task classifies normal, no-target, unreachable, grasp-failure, timeout, authorization-failure, stop-request and capability-unmet cases as expected, with one stop on failure and no success claim outside `normal` | L2 | `tests/integration/test_ore_sorting_mock_task.py`; `docs/ORE_SORTING_MOCK_TASK.md` |
 | The benchmark CLI distinguishes PASS, FAIL and INCONCLUSIVE using explicitly synthetic test thresholds; the observed suite stays inconclusive | L2 | `tests/integration/test_ore_sorting_mock_task.py` |

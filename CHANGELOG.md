@@ -8,6 +8,13 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Adopted `jcheng-interfaces` v0.8.0 (2026-12-02): the capability manifest,
+  gateway contract constants, recipes and tests move to `>=0.8,<0.9` and the
+  v0.8.0 contract hash. v0.8.0 adds `ControlLease.generation`,
+  `SafetyState.safety_generation`/`stop_kind` and `LEASE_GENERATION_STALE`.
+  The client transports the fields unchanged; no runtime change. A stop or
+  reset invalidates every older lease, so a session must re-acquire before
+  requesting more motion.
 - Adopted `jcheng-interfaces` v0.7.0 (2026-12-02): the capability manifest,
   gateway contract constants, recipes and tests move to `>=0.7,<0.8` and the
   v0.7.0 contract hash. v0.7.0 adds the `SERVO` motion kind and the optional
