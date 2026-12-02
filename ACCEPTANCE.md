@@ -1,13 +1,14 @@
 # Acceptance report — jcheng-applications
 
-> Status: **pass** as of 2026-12-01 for v0.1.0, limited to the offline/mock/L3
+> Status: **pass** as of 2026-12-02 for v0.1.0, limited to the offline/mock/L3
 > scope.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: repository scaffold, offline orchestration core, M2 read-only transport,
 > M3 supervised run against the real system mock gateway, the S3
 > branch/tree/WAITING/derived-plan features, client-side stop-confirmation
 > receipts (S1/S2 only; physical stop never claimed), a read-only run-record
-> audit, the v0.8.0 contract pin, the offline ArmPi Ultra × ore_sorting
+> audit, the v0.8.0 contract pin (adopted through v0.6.0 → v0.7.0 → v0.8.0 on
+> 2026-12-02), the offline ArmPi Ultra × ore_sorting
 > reference and the eight-case mock ore-sorting task with acceptance gates.
 > No hardware is used, no deployed gateway is contacted and no robot motion is
 > claimed.
@@ -16,7 +17,7 @@
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local, 2026-12-01 |
+| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local, 2026-12-02 |
 | Unit tests (with tree extra) | `python3 -m pytest -q` | L1 | pass (218 passed, 5 skipped) | `tests/` |
 | Offline integration tests | `python3 -m pytest tests/integration -q` | L1/L2 | pass (32 tests) | `tests/integration/` |
 | Contract pin | `tests/test_contract.py` against `jcheng-interfaces` v0.8.0 | L0/L1 | pass (manifest, recipes and tests use `>=0.8,<0.9` and the v0.8.0 hash) | `capability.yaml`; `tests/test_contract.py` |
@@ -67,6 +68,7 @@
 | Hardware execution | No L5 session | No real-arm or chassis claim |
 | Named/gripper facts | Requires a `jcheng-interfaces` proposal | Gripper-dependent branches cannot be expressed yet |
 | R5 stop confirmation in the contract | Proposal only; schema review pending | The client supports the optional fields, but a deployed gateway cannot be required to send S2 yet |
+| Lease/safety generation enforcement | v0.8.0 is pinned and the fields are transported unchanged; this client does not yet gate on `ControlLease.generation` | A stale lease relies on the gateway to reject it with `LEASE_GENERATION_STALE` |
 | Live operator channel / resumption | Not implemented | WAITING is terminal; resumption is a new authorized run |
 | py_trees promotion | Optional extra; licence review open | Tree engine is not the default |
 | Operator authentication | Owned by `jcheng-studio` | This repository trusts the supplied authorization record |
