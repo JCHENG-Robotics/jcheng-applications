@@ -1,6 +1,7 @@
 # Acceptance report — jcheng-applications
 
-> Status: **pass** as of 2026-12-02 for v0.1.0, limited to the offline/mock/L3
+> Status: **pass** as of 2026-12-02 for the v0.1.0 evidence set, limited to the
+> offline/mock/L3
 > scope.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: repository scaffold, offline orchestration core, M2 read-only transport,

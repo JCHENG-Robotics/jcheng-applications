@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+## [0.2.0] — 2026-12-03
+
 ### Added
 
 - Adopted `jcheng-interfaces` v0.8.0 (2026-12-02): the capability manifest,

@@ -15,7 +15,7 @@
 # the preflight before submission.
 schema_version: 1
 name: jcheng-applications
-version: 0.1.0
+version: 0.2.0
 contract:
   interfaces: ">=0.8,<0.9"
   contract_hash: "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3"
