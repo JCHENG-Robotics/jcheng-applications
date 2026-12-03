@@ -1,8 +1,8 @@
 # Acceptance report — jcheng-applications
 
-> Status: **pass** as of 2026-12-02 for the v0.1.0 evidence set, limited to the
+> Status: **pass** as of 2026-12-03 for the v0.1.0 evidence set, limited to the
 > offline/mock/L3
-> scope.
+> scope. Version 0.2.0 release candidate reuses this evidence.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: repository scaffold, offline orchestration core, M2 read-only transport,
 > M3 supervised run against the real system mock gateway, the S3
