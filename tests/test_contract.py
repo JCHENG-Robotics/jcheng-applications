@@ -63,7 +63,7 @@ def test_version_matches_everywhere() -> None:
     pyproject = (ROOT / "pyproject.toml").read_text(encoding="utf-8")
     match = re.search(r'^version = "([^"]+)"', pyproject, re.MULTILINE)
     assert match, "pyproject version not found"
-    assert version == __version__ == manifest["version"] == match.group(1) == "0.1.0"
+    assert version == __version__ == manifest["version"] == match.group(1) == "0.2.0"
 
 
 def test_manifest_matches_m3_admission() -> None:

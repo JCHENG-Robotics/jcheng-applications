@@ -5,4 +5,4 @@ runner over an abstract gateway port. It ships no transport, no ROS client and
 no device path.
 """
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-> Status: **Experimental** as of 2026-12-02. Version 0.1.0.
+> Status: **Experimental** as of 2026-12-03. Version 0.2.0 release candidate.
 > Admission plus a task-orchestration core: recipe validation, deterministic
 > planning, a fail-closed runner over an abstract gateway port, an M2 read-only
 > transport and an M3 supervised `run` against a mock gateway. The shared

@@ -1,6 +1,6 @@
 # jcheng-applications roadmap
 
-> Status: **v0.1.0** as of 2026-12-02. The offline orchestration core and the
+> Status: **v0.2.0 release candidate** as of 2026-12-03. The offline orchestration core and the
 > M2 read-only transport are complete and CI-green. M3 supervised execution is
 > complete **on the mock** (L3: real gateway process + MockStack); the deployed
 > gateway and hardware remain M4. The task-engine design is **In progress** in
