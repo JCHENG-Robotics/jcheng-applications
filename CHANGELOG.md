@@ -8,6 +8,15 @@ All notable changes to this project are documented here. Format based on
 
 ### Added
 
+- Isolated skill consumer adapter candidate (2026-12-06): a transport-free
+  `SkillConsumerPort` and `CatalogSkillConsumer` that resolve an exact
+  `(skill, version, binding)` and enforce per-postcondition coverage,
+  observation freshness, historical replay scope and run-level evidence
+  consistency for the unaccepted interfaces proposal. It is not imported by
+  the CLI, `run_supervised` or either engine. Adds 12 contract tests,
+  `docs/SKILL_CONSUMER_ADAPTER.md`, and an SGC six-outcome linear/tree parity
+  test (five exact reports; cancel is tree-only and the linear engine refuses a
+  deadline). No production runtime or contract pin is changed.
 - OCU Generation-1 offline task and bounded recovery (2026-12-06): a 10-step
   mock-gateway recipe, a 10-case failure matrix, a 10-run nominal control-flow
   batch, hash-chained run evidence, and `jcheng_applications.recovery` with an

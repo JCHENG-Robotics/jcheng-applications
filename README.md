@@ -68,7 +68,8 @@ jcheng-applications/
 │   ├── REFERENCE_INTEGRATION.md    # pinned artifact reference and cell matching
 │   ├── ORE_SORTING_MOCK_TASK.md    # eight-case synthetic task over the mock gateway
 │   ├── TASK_ENGINE.md              # design: tree executor, supervisor and strategy selection
-│   └── M1_5_VALIDATION.md          # isolated py_trees technical validation report
+│   ├── M1_5_VALIDATION.md          # isolated py_trees technical validation report
+│   └── SKILL_CONSUMER_ADAPTER.md   # isolated candidate consumer adapter (unaccepted contract)
 ├── recipes/
 │   ├── example-supervised-transfer.yaml  # v0.1 offline example; not a hardware program
 │   └── example-declared-branch.yaml      # v0.2 facts/branch example; mock-sized values
@@ -83,6 +84,7 @@ jcheng-applications/
 │   ├── core/                       # shared preflight, command, classify, executor, stop-once
 │   ├── tree/                       # opt-in py_trees engine + independent Run Supervisor
 │   ├── runner.py                   # fail-closed linear runner over the shared core
+│   ├── skill_consumer.py           # isolated consumer adapter candidate (not wired)
 │   └── cli.py                      # validate/plan/check/run CLI
 ├── tests/                          # contract, recipe, transport, lease, tree, supervised-run and offline integration tests
 ├── scripts/check_repo_gate.sh      # repository gate (local and CI)

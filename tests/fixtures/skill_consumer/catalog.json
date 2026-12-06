@@ -1,0 +1,131 @@
+{
+  "contract_version": "1.0.0",
+  "skills": [
+    {
+      "binding_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "manipulation.pick",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "0.1.0",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "record": {
+        "dataset_id": "gen1.replay.20261206",
+        "evidence": {
+          "class": "replay",
+          "note": "historical replay",
+          "simulated": false,
+          "source": "jcheng-skills replay.recorded"
+        },
+        "note": "Real 2026-12-01 supervised PiPER X pick; replay is not a new execution.",
+        "outputs": {
+          "grasp_width_m": 0.0581
+        },
+        "physical": "verified",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "hardware",
+              "note": "close 58.1 mm",
+              "sha256": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+              "simulated": false,
+              "source": "jcheng-system 20261201_pick_place"
+            },
+            "id": "grasp_closed",
+            "status": "verified"
+          },
+          {
+            "evidence": {
+              "class": "offline",
+              "note": "no retention sequence",
+              "simulated": false,
+              "source": "operator observation"
+            },
+            "id": "grasp_established",
+            "status": "unknown"
+          }
+        ],
+        "profile_id": "mock.embodiment.piper6",
+        "profile_version": "0.1.0",
+        "record_id": "rec.pick.good-grasp-20261201",
+        "record_sha256": "sha256:410f89c297993e4cf5d4e24f977c5f69aabd510ac2ae7f95a0fcc6fece06d98c",
+        "recorded_execution": "completed",
+        "recorded_failure": null,
+        "recorded_physical": "verified",
+        "recorded_status": "succeeded",
+        "source_commit": "f97f1b7e1e",
+        "source_path": "replay/records/rec.pick.good-grasp-20261201.yaml",
+        "source_repo": "jcheng-skills"
+      },
+      "required_postconditions": [
+        "grasp_closed",
+        "grasp_established"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "measurement",
+      "id": "precision.align",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "0.1.0",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "record": {
+        "dataset_id": "gen1.replay.20261206",
+        "evidence": {
+          "class": "replay",
+          "note": "historical replay",
+          "simulated": false,
+          "source": "jcheng-skills replay.recorded"
+        },
+        "note": "Operator labelme annotation, not automatic detection.",
+        "outputs": {
+          "residual_max_m": 0.005237
+        },
+        "physical": "not_verified",
+        "postcondition_results": [
+          {
+            "evidence": {
+              "class": "offline",
+              "note": "residual 5.237 mm",
+              "simulated": false,
+              "source": "labelme annotation"
+            },
+            "id": "alignment_measured",
+            "status": "not_verified"
+          }
+        ],
+        "profile_id": "mock.embodiment.armpi5",
+        "profile_version": "0.1.0",
+        "record_id": "rec.align.five-point-20261205",
+        "record_sha256": "sha256:27e1ecb249049c281b847c0260dcd92d0f261f58e156078772592be7556a2c20",
+        "recorded_execution": "completed",
+        "recorded_failure": {
+          "code": "alignment_residual_exceeded",
+          "message": "residual 5.237 mm",
+          "stage": "verification"
+        },
+        "recorded_physical": "not_verified",
+        "recorded_status": "failed",
+        "source_commit": "f97f1b7e1e",
+        "source_path": "replay/records/rec.align.five-point-20261205.yaml",
+        "source_repo": "jcheng-skills"
+      },
+      "required_postconditions": [
+        "alignment_measured"
+      ],
+      "version": "0.1.0"
+    }
+  ]
+}
