@@ -19,7 +19,12 @@ import math
 import re
 from typing import Any, Mapping, Protocol
 
-from .model import CONTRACT_HASH, CONTRACT_VERSION, MOTION_OUTCOMES, SAFETY_STATES
+from .model import (
+    CONTRACT_HASH,
+    INTERFACES_RANGE,
+    MOTION_OUTCOMES,
+    SAFETY_STATES,
+)
 
 _HASH_RE = re.compile(r"^sha256:[0-9a-f]{64}$")
 
@@ -309,11 +314,29 @@ def stop_receipt_from_mapping(payload: Any) -> StopReceipt:
     )
 
 
-def contract_in_range(info: ContractInfo) -> bool:
-    """Return whether the contract lies in ``>=0.8,<0.9`` and matches the pin."""
+_RANGE_RE = re.compile(r"^>=(\d+)\.(\d+),<(\d+)\.(\d+)$")
 
+
+def _range_bounds(text: str) -> tuple[tuple[int, int], tuple[int, int]]:
+    match = _RANGE_RE.fullmatch(text.strip())
+    if match is None:
+        raise ValueError(f"unsupported interface range {text!r}")
+    low = (int(match.group(1)), int(match.group(2)))
+    high = (int(match.group(3)), int(match.group(4)))
+    return low, high
+
+
+def contract_in_range(info: ContractInfo) -> bool:
+    """Return whether the contract lies in ``INTERFACES_RANGE`` and matches the pin.
+
+    RSH-07: the accepted range is parsed from the declared range, so there is no
+    second hard-coded minor that can drift from it. The contract hash remains
+    authoritative for the exact identity.
+    """
+
+    low, high = _range_bounds(INTERFACES_RANGE)
+    version = (info.major, info.minor)
     return (
-        info.major == 0
-        and info.minor == CONTRACT_VERSION["minor"]
+        low <= version < high
         and info.contract_hash == CONTRACT_HASH
     )
