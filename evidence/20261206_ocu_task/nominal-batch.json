@@ -1,0 +1,70 @@
+{
+  "count": 10,
+  "limitations": [
+    "Mock gateway only; scripted completions; not a reliability measurement."
+  ],
+  "runs": [
+    {
+      "run_id": "ocu-task-batch-000",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    },
+    {
+      "run_id": "ocu-task-batch-001",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    },
+    {
+      "run_id": "ocu-task-batch-002",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    },
+    {
+      "run_id": "ocu-task-batch-003",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    },
+    {
+      "run_id": "ocu-task-batch-004",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    },
+    {
+      "run_id": "ocu-task-batch-005",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    },
+    {
+      "run_id": "ocu-task-batch-006",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    },
+    {
+      "run_id": "ocu-task-batch-007",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    },
+    {
+      "run_id": "ocu-task-batch-008",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    },
+    {
+      "run_id": "ocu-task-batch-009",
+      "state": "SUCCEEDED",
+      "steps": 10,
+      "stop_calls": 0
+    }
+  ],
+  "schema": "jcheng.applications.ocu_nominal_batch.v1",
+  "successes": 10
+}

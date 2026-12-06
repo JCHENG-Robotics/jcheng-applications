@@ -1,0 +1,547 @@
+{
+  "authorization": {
+    "operator": "ocu-fixture",
+    "scopes": [
+      "arm",
+      "gripper"
+    ],
+    "session_id": "ocu-offline-20261206"
+  },
+  "failure_cases": [
+    {
+      "case": "target_detection_failure",
+      "injected_at_step": 1,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 0,
+        "failing_reason_code": "TARGET_NOT_FOUND",
+        "failing_step": "approach-pick",
+        "reason": "reason_not_allowlisted"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 1 'approach-pick': rejected (TARGET_NOT_FOUND): scripted rejection: TARGET_NOT_FOUND",
+        "failing_step": "approach-pick",
+        "operator_reason": null,
+        "operator_required": false,
+        "outcomes": [
+          "COMPLETED",
+          "REJECTED"
+        ],
+        "reason_codes": [
+          "OK",
+          "TARGET_NOT_FOUND"
+        ],
+        "run_id": "ocu-task-target_detection_failure",
+        "safety_states": [
+          "ARMED_IDLE",
+          "ARMED_IDLE"
+        ],
+        "state": "FAILED",
+        "steps": 2,
+        "stop_error": null
+      }
+    },
+    {
+      "case": "low_confidence",
+      "injected_at_step": 2,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 0,
+        "failing_reason_code": "PERCEPTION_LOW_CONFIDENCE",
+        "failing_step": "pre-grasp",
+        "reason": "reason_not_allowlisted"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 2 'pre-grasp': rejected (PERCEPTION_LOW_CONFIDENCE): scripted rejection: PERCEPTION_LOW_CONFIDENCE",
+        "failing_step": "pre-grasp",
+        "operator_reason": null,
+        "operator_required": false,
+        "outcomes": [
+          "COMPLETED",
+          "COMPLETED",
+          "REJECTED"
+        ],
+        "reason_codes": [
+          "OK",
+          "OK",
+          "PERCEPTION_LOW_CONFIDENCE"
+        ],
+        "run_id": "ocu-task-low_confidence",
+        "safety_states": [
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE"
+        ],
+        "state": "FAILED",
+        "steps": 3,
+        "stop_error": null
+      }
+    },
+    {
+      "case": "execution_timeout",
+      "injected_at_step": 4,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 0,
+        "failing_reason_code": "EXECUTION_TIMEOUT",
+        "failing_step": "lift",
+        "reason": "indeterminate_requires_operator"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 4 'lift': outcome TIMEOUT (EXECUTION_TIMEOUT): scripted timeout: EXECUTION_TIMEOUT",
+        "failing_step": "lift",
+        "operator_reason": "step 4 'lift': outcome TIMEOUT (EXECUTION_TIMEOUT): scripted timeout: EXECUTION_TIMEOUT",
+        "operator_required": true,
+        "outcomes": [
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "TIMEOUT"
+        ],
+        "reason_codes": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "EXECUTION_TIMEOUT"
+        ],
+        "run_id": "ocu-task-execution_timeout",
+        "safety_states": [
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE"
+        ],
+        "state": "INDETERMINATE",
+        "steps": 5,
+        "stop_error": null
+      }
+    },
+    {
+      "case": "pose_unsatisfied",
+      "injected_at_step": 2,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 0,
+        "failing_reason_code": "POSE_TOLERANCE",
+        "failing_step": "pre-grasp",
+        "reason": "reason_not_allowlisted"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 2 'pre-grasp': rejected (POSE_TOLERANCE): scripted rejection: POSE_TOLERANCE",
+        "failing_step": "pre-grasp",
+        "operator_reason": null,
+        "operator_required": false,
+        "outcomes": [
+          "COMPLETED",
+          "COMPLETED",
+          "REJECTED"
+        ],
+        "reason_codes": [
+          "OK",
+          "OK",
+          "POSE_TOLERANCE"
+        ],
+        "run_id": "ocu-task-pose_unsatisfied",
+        "safety_states": [
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE"
+        ],
+        "state": "FAILED",
+        "steps": 3,
+        "stop_error": null
+      }
+    },
+    {
+      "case": "grasp_failure",
+      "injected_at_step": 3,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 0,
+        "failing_reason_code": "GRASP_FAILED",
+        "failing_step": "grasp-close",
+        "reason": "reason_not_allowlisted"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 3 'grasp-close': rejected (GRASP_FAILED): scripted rejection: GRASP_FAILED",
+        "failing_step": "grasp-close",
+        "operator_reason": null,
+        "operator_required": false,
+        "outcomes": [
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "REJECTED"
+        ],
+        "reason_codes": [
+          "OK",
+          "OK",
+          "OK",
+          "GRASP_FAILED"
+        ],
+        "run_id": "ocu-task-grasp_failure",
+        "safety_states": [
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE"
+        ],
+        "state": "FAILED",
+        "steps": 4,
+        "stop_error": null
+      }
+    },
+    {
+      "case": "phase_transition_failure",
+      "injected_at_step": 4,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 0,
+        "failing_reason_code": "PHASE_TRANSITION_FAILED",
+        "failing_step": "lift",
+        "reason": "reason_not_allowlisted"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 4 'lift': rejected (PHASE_TRANSITION_FAILED): scripted rejection: PHASE_TRANSITION_FAILED",
+        "failing_step": "lift",
+        "operator_reason": null,
+        "operator_required": false,
+        "outcomes": [
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "REJECTED"
+        ],
+        "reason_codes": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "PHASE_TRANSITION_FAILED"
+        ],
+        "run_id": "ocu-task-phase_transition_failure",
+        "safety_states": [
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE"
+        ],
+        "state": "FAILED",
+        "steps": 5,
+        "stop_error": null
+      }
+    },
+    {
+      "case": "insertion_failure",
+      "injected_at_step": 6,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 0,
+        "failing_reason_code": "INSERTION_FAILED",
+        "failing_step": "insert",
+        "reason": "reason_not_allowlisted"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 6 'insert': rejected (INSERTION_FAILED): scripted rejection: INSERTION_FAILED",
+        "failing_step": "insert",
+        "operator_reason": null,
+        "operator_required": false,
+        "outcomes": [
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "REJECTED"
+        ],
+        "reason_codes": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "INSERTION_FAILED"
+        ],
+        "run_id": "ocu-task-insertion_failure",
+        "safety_states": [
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE"
+        ],
+        "state": "FAILED",
+        "steps": 7,
+        "stop_error": null
+      }
+    },
+    {
+      "case": "communication_error",
+      "injected_at_step": 5,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 0,
+        "failing_reason_code": "GatewayUnavailable",
+        "failing_step": "transfer",
+        "reason": "indeterminate_requires_operator"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 5 'transfer': submission outcome unknown: GatewayUnavailable: scripted link loss",
+        "failing_step": "transfer",
+        "operator_reason": "step 5 'transfer': submission outcome unknown: GatewayUnavailable: scripted link loss",
+        "operator_required": true,
+        "outcomes": [
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "COMPLETED",
+          "UNKNOWN"
+        ],
+        "reason_codes": [
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "OK",
+          "GatewayUnavailable"
+        ],
+        "run_id": "ocu-task-communication_error",
+        "safety_states": [
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          null
+        ],
+        "state": "INDETERMINATE",
+        "steps": 6,
+        "stop_error": null
+      }
+    },
+    {
+      "case": "backend_unavailable",
+      "injected_at_step": 0,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 0,
+        "failing_reason_code": "BACKEND_UNAVAILABLE",
+        "failing_step": "load-home",
+        "reason": "reason_not_allowlisted"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 0 'load-home': rejected (BACKEND_UNAVAILABLE): scripted rejection: BACKEND_UNAVAILABLE",
+        "failing_step": "load-home",
+        "operator_reason": null,
+        "operator_required": false,
+        "outcomes": [
+          "REJECTED"
+        ],
+        "reason_codes": [
+          "BACKEND_UNAVAILABLE"
+        ],
+        "run_id": "ocu-task-backend_unavailable",
+        "safety_states": [
+          "ARMED_IDLE"
+        ],
+        "state": "FAILED",
+        "steps": 1,
+        "stop_error": null
+      }
+    },
+    {
+      "case": "recovery_budget_exhausted",
+      "injected_at_step": 2,
+      "recovery": {
+        "action": "ABORT",
+        "attempts_used": 1,
+        "failing_reason_code": "RATE_LIMITED",
+        "failing_step": "pre-grasp",
+        "reason": "recovery_budget_exhausted"
+      },
+      "stop_calls": 1,
+      "stop_state": "confirmed",
+      "summary": {
+        "abort_reason": "step 2 'pre-grasp': rejected (RATE_LIMITED): scripted rejection: RATE_LIMITED",
+        "failing_step": "pre-grasp",
+        "operator_reason": null,
+        "operator_required": false,
+        "outcomes": [
+          "COMPLETED",
+          "COMPLETED",
+          "REJECTED"
+        ],
+        "reason_codes": [
+          "OK",
+          "OK",
+          "RATE_LIMITED"
+        ],
+        "run_id": "ocu-task-recovery_budget_exhausted",
+        "safety_states": [
+          "ARMED_IDLE",
+          "ARMED_IDLE",
+          "ARMED_IDLE"
+        ],
+        "state": "FAILED",
+        "steps": 3,
+        "stop_error": null
+      }
+    }
+  ],
+  "generated_at": "2026-12-06T04:30:16.311430+00:00",
+  "limitations": [
+    "Mock gateway only: no motion, lease, DDS or device is involved.",
+    "The failure outcomes are scripted; this is a control-flow test, not a reliability measurement.",
+    "The recovery run is a new run with a new id; the failed motion is never retried."
+  ],
+  "policy": {
+    "allowed_reason_codes": [
+      "LEASE_BUSY",
+      "MOTION_BUSY",
+      "RATE_LIMITED"
+    ],
+    "authorization_ref": "ocu-20261206-recovery-01",
+    "max_recoveries": 1,
+    "operator_authorized": true
+  },
+  "positive_recovery": {
+    "case": "rate_limited_recovery",
+    "recovery": {
+      "action": "RECOVER",
+      "attempts_used": 0,
+      "failing_reason_code": "RATE_LIMITED",
+      "failing_step": "pre-grasp",
+      "reason": "bounded_recovery_permitted"
+    },
+    "recovery_run": {
+      "abort_reason": null,
+      "failing_step": null,
+      "operator_reason": null,
+      "operator_required": false,
+      "outcomes": [
+        "COMPLETED",
+        "COMPLETED",
+        "COMPLETED"
+      ],
+      "reason_codes": [
+        "OK",
+        "OK",
+        "OK"
+      ],
+      "run_id": "ocu-task-rate-limited-recovery-1",
+      "safety_states": [
+        "ARMED_IDLE",
+        "ARMED_IDLE",
+        "ARMED_IDLE"
+      ],
+      "state": "SUCCEEDED",
+      "steps": 3,
+      "stop_error": null
+    },
+    "stop_calls": 1,
+    "summary": {
+      "abort_reason": "step 2 'pre-grasp': rejected (RATE_LIMITED): scripted rejection: RATE_LIMITED",
+      "failing_step": "pre-grasp",
+      "operator_reason": null,
+      "operator_required": false,
+      "outcomes": [
+        "COMPLETED",
+        "COMPLETED",
+        "REJECTED"
+      ],
+      "reason_codes": [
+        "OK",
+        "OK",
+        "RATE_LIMITED"
+      ],
+      "run_id": "ocu-task-rate-limited",
+      "safety_states": [
+        "ARMED_IDLE",
+        "ARMED_IDLE",
+        "ARMED_IDLE"
+      ],
+      "state": "FAILED",
+      "steps": 3,
+      "stop_error": null
+    }
+  },
+  "recipe": "ocu-offline-cell-task.yaml",
+  "recipe_hash": "sha256:41abbf0bd37c8cb2b7e442b42d7a12c73fd1d4f5ea45359d2f13da1cec6a635b",
+  "schema": "jcheng.applications.ocu_offline_task.v1",
+  "success": {
+    "abort_reason": null,
+    "failing_step": null,
+    "operator_reason": null,
+    "operator_required": false,
+    "outcomes": [
+      "COMPLETED",
+      "COMPLETED",
+      "COMPLETED",
+      "COMPLETED",
+      "COMPLETED",
+      "COMPLETED",
+      "COMPLETED",
+      "COMPLETED",
+      "COMPLETED",
+      "COMPLETED"
+    ],
+    "reason_codes": [
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK",
+      "OK"
+    ],
+    "run_id": "ocu-task-success-001",
+    "safety_states": [
+      "ARMED_IDLE",
+      "ARMED_IDLE",
+      "ARMED_IDLE",
+      "ARMED_IDLE",
+      "ARMED_IDLE",
+      "ARMED_IDLE",
+      "ARMED_IDLE",
+      "ARMED_IDLE",
+      "ARMED_IDLE",
+      "ARMED_IDLE"
+    ],
+    "state": "SUCCEEDED",
+    "steps": 10,
+    "stop_error": null
+  },
+  "success_stop_calls": 0,
+  "violations": []
+}

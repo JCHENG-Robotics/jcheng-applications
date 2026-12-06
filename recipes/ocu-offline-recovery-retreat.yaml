@@ -1,0 +1,38 @@
+# OCU Generation-1: bounded recovery recipe (offline mock only).
+#
+# Executed as a separate run after a pre-motion REJECTED step with an
+# allowlisted reason. It retreats, opens the gripper and parks. Placeholder
+# values; no hardware authorization.
+name: ocu-offline-recovery-retreat
+version: 0.1.0
+description: >-
+  Three-step recovery run: retreat from the cell, open the gripper, park.
+  Offline mock-gateway use only.
+contract_hash: "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3"
+scopes: [arm, gripper]
+steps:
+  - name: recover-retreat
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5]
+      target_positions: [0.0, 0.0, -0.2, 0.0, 0.0]
+      max_velocity_rad_s: 0.3
+      verify_bus: true
+  - name: recover-release
+    kind: GRIPPER
+    profile: gripper
+    scopes: [gripper]
+    params:
+      gripper:
+        position_rad: 0.2
+        max_velocity_rad_s: 0.3
+        duration_s: 0.8
+        verify_bus: true
+  - name: recover-park
+    kind: HOME
+    profile: fast
+    scopes: [arm]
+    params:
+      verify_bus: true

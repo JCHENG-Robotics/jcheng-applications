@@ -1,0 +1,100 @@
+# OCU Generation-1: ten-step offline cell task.
+#
+# Offline recipe used only with a mock gateway. The joint names and targets are
+# placeholders, not calibrated cell poses, and no operator has authorized
+# motion. It must never be sent to a robot.
+name: ocu-offline-cell-task
+version: 0.1.0
+description: >-
+  Ten-step offline pick/transfer/insert sequence: home, approach, pre-grasp,
+  close, lift, transfer, insert, release, retreat, park. Placeholder values for
+  mock-gateway orchestration and recovery tests only.
+contract_hash: "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3"
+scopes: [arm, gripper]
+steps:
+  - name: load-home
+    kind: HOME
+    profile: fast
+    scopes: [arm]
+    params:
+      verify_bus: true
+  - name: approach-pick
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5]
+      target_positions: [0.2, -0.2, -0.4, 0.1, 0.0]
+      max_velocity_rad_s: 0.4
+      verify_bus: true
+  - name: pre-grasp
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5]
+      target_positions: [0.2, -0.3, -0.5, 0.2, 0.0]
+      max_velocity_rad_s: 0.2
+      verify_bus: true
+  - name: grasp-close
+    kind: GRIPPER
+    profile: gripper
+    scopes: [gripper]
+    params:
+      gripper:
+        position_rad: 1.5
+        max_velocity_rad_s: 0.5
+        duration_s: 1.0
+        verify_bus: true
+  - name: lift
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5]
+      target_positions: [0.2, -0.1, -0.3, 0.0, 0.0]
+      max_velocity_rad_s: 0.3
+      verify_bus: true
+  - name: transfer
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5]
+      target_positions: [-0.1, -0.2, -0.4, 0.1, 0.0]
+      max_velocity_rad_s: 0.4
+      verify_bus: true
+  - name: insert
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5]
+      target_positions: [-0.1, -0.3, -0.5, 0.2, 0.0]
+      max_velocity_rad_s: 0.15
+      verify_bus: true
+  - name: release
+    kind: GRIPPER
+    profile: gripper
+    scopes: [gripper]
+    params:
+      gripper:
+        position_rad: 0.2
+        max_velocity_rad_s: 0.4
+        duration_s: 0.8
+        verify_bus: true
+  - name: retreat
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5]
+      target_positions: [-0.1, -0.1, -0.3, 0.0, 0.0]
+      max_velocity_rad_s: 0.3
+      verify_bus: true
+  - name: park
+    kind: HOME
+    profile: fast
+    scopes: [arm]
+    params:
+      verify_bus: true

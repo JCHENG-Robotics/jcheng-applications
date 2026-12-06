@@ -6,6 +6,18 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+### Added
+
+- OCU Generation-1 offline task and bounded recovery (2026-12-06): a 10-step
+  mock-gateway recipe, a 10-case failure matrix, a 10-run nominal control-flow
+  batch, hash-chained run evidence, and `jcheng_applications.recovery` with an
+  operator-authorized, reason-allowlisted, stop-confirmed policy that permits
+  at most one *new* recovery run and never retries a failed motion. The
+  in-memory `ScriptedGateway` is a test fixture, not a runtime backend. See
+  `docs/ocu/D1-OFFLINE-TASK.md` and `evidence/20261206_ocu_task/`.
+- Skills Generation-1 readiness boundary recorded in
+  `docs/ocu/SKILLS-INTEGRATION-READINESS.md`; integration is not implemented.
+
 ## [0.2.0] — 2026-12-03
 
 ### Added
