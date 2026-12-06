@@ -1,0 +1,702 @@
+{
+  "contract_version": "1.0.0",
+  "schema_version": "jcheng.skill.catalog_export.v1",
+  "skills": [
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "action",
+      "id": "manipulation.move_to_pose",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "pose_requested",
+        "pose_reached"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4df01dba27969c388cd741d87b0f89f00358033c6fbe22852da2b39499c9d34f",
+      "binding_id": "binding.mock.armpi_arm_only",
+      "claim_scope": "action",
+      "id": "manipulation.move_to_pose",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "pose_requested",
+        "pose_reached"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "manipulation.move_to_pose",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "pose_requested",
+        "pose_reached"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "action",
+      "id": "manipulation.pick",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "grasp_established"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "manipulation.pick",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "grasp_established"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "action",
+      "id": "manipulation.pick",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "grasp_closed",
+        "grasp_established"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "manipulation.pick",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "grasp_closed",
+        "grasp_established"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "action",
+      "id": "manipulation.place",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "object_released_at_target"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "manipulation.place",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "object_released_at_target"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "action",
+      "id": "manipulation.transport",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "object_at_goal"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "manipulation.transport",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "object_at_goal"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "action",
+      "id": "manipulation.transport",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "object_at_goal",
+        "object_held_at_goal"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "manipulation.transport",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "object_at_goal",
+        "object_held_at_goal"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "measurement",
+      "id": "precision.align",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "alignment_measured"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4df01dba27969c388cd741d87b0f89f00358033c6fbe22852da2b39499c9d34f",
+      "binding_id": "binding.mock.armpi_arm_only",
+      "claim_scope": "measurement",
+      "id": "precision.align",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "alignment_measured"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "measurement",
+      "id": "precision.align",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "alignment_measured"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "measurement",
+      "id": "precision.align",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "alignment_measured"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:4df01dba27969c388cd741d87b0f89f00358033c6fbe22852da2b39499c9d34f",
+      "binding_id": "binding.mock.armpi_arm_only",
+      "claim_scope": "measurement",
+      "id": "precision.align",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "alignment_measured"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "measurement",
+      "id": "precision.align",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "alignment_measured"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "action",
+      "id": "precision.insert",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "inserted_to_depth"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "precision.insert",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "inserted_to_depth"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "action",
+      "id": "precision.insert",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "inserted_to_depth"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "precision.insert",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "inserted_to_depth"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "action",
+      "id": "recovery.retreat",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "arm_clear_of_contact"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4df01dba27969c388cd741d87b0f89f00358033c6fbe22852da2b39499c9d34f",
+      "binding_id": "binding.mock.armpi_arm_only",
+      "claim_scope": "action",
+      "id": "recovery.retreat",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "arm_clear_of_contact"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "action",
+      "id": "recovery.retreat",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "arm_clear_of_contact"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "measurement",
+      "id": "verification.verify_grasp",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "grasp_width_consistent"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4df01dba27969c388cd741d87b0f89f00358033c6fbe22852da2b39499c9d34f",
+      "binding_id": "binding.mock.armpi_arm_only",
+      "claim_scope": "measurement",
+      "id": "verification.verify_grasp",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "grasp_width_consistent"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "measurement",
+      "id": "verification.verify_grasp",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "grasp_width_consistent"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "measurement",
+      "id": "verification.verify_insertion",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "insertion_verdict_recorded"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4df01dba27969c388cd741d87b0f89f00358033c6fbe22852da2b39499c9d34f",
+      "binding_id": "binding.mock.armpi_arm_only",
+      "claim_scope": "measurement",
+      "id": "verification.verify_insertion",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "insertion_verdict_recorded"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "measurement",
+      "id": "verification.verify_insertion",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "insertion_verdict_recorded"
+      ],
+      "version": "0.1.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "measurement",
+      "id": "verification.verify_insertion",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "insertion_verdict_recorded"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:4df01dba27969c388cd741d87b0f89f00358033c6fbe22852da2b39499c9d34f",
+      "binding_id": "binding.mock.armpi_arm_only",
+      "claim_scope": "measurement",
+      "id": "verification.verify_insertion",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "insertion_verdict_recorded"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "measurement",
+      "id": "verification.verify_insertion",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "insertion_verdict_recorded"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:a533fded87321063eab2f755c34f9fb28631ebff5aa932ec73a20d12eb0a4a67",
+      "binding_id": "binding.mock.armpi5",
+      "claim_scope": "measurement",
+      "id": "verification.verify_retention",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "retention_observed"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:4df01dba27969c388cd741d87b0f89f00358033c6fbe22852da2b39499c9d34f",
+      "binding_id": "binding.mock.armpi_arm_only",
+      "claim_scope": "measurement",
+      "id": "verification.verify_retention",
+      "profile_id": "mock.embodiment.armpi5",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "retention_observed"
+      ],
+      "version": "0.2.0"
+    },
+    {
+      "binding_hash": "sha256:4e6349c3ce1c031043b52ff26bdc546da7e3fe4371a2a6fcbb77dfab254ee506",
+      "binding_id": "binding.mock.piper6",
+      "claim_scope": "measurement",
+      "id": "verification.verify_retention",
+      "profile_id": "mock.embodiment.piper6",
+      "profile_version": "unversioned",
+      "provider": {
+        "evidence_class": "replay",
+        "id": "replay.recorded",
+        "kind": "replay",
+        "version": "0.1.0"
+      },
+      "required_postconditions": [
+        "retention_observed"
+      ],
+      "version": "0.2.0"
+    }
+  ],
+  "source": {
+    "command": "PYTHONPATH=src python3 -m jcheng_skills export-catalog --root . --output catalog-export.json",
+    "commit": "07c4080f02abe002b01c784432f483b148623e8c",
+    "repo": "jcheng-skills"
+  }
+}

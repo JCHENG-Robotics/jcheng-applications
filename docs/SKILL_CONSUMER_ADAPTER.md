@@ -33,6 +33,9 @@ accepted schema and a real catalog in a separate reviewed change.
 | `ResolvedSkill` | The exact skill/binding/provider/profile identity and required postconditions |
 | `ConsumerVerdict` | Accepted flag, reason and the checks that ran |
 | `SkillConsumerError` | Stable `code` for a resolution or contract violation |
+| `build_invocation` | Build a candidate invocation for a resolved skill |
+| `consumer_result` | Translate a `skill-result.v1` replay result to the candidate shape |
+| `application_action` | Map a validated result to `continue`/`failed`/`rejected`/`cancelled`/`operator_required` |
 
 The adapter is transport-free. It has no device, DDS domain, gateway call or
 network path.
@@ -57,32 +60,68 @@ The draft JSON Schema cannot express these; the adapter enforces them:
 The adapter does not invent a postcondition ID. The required set is carried by
 the resolved catalog entry and must come from the skill definition.
 
-## 4. Fixture
+## 4. Catalog source and mapping
 
-`tests/fixtures/skill_consumer/catalog.json` has two entries:
+The resolution input is a read-only export from the producer:
 
-- `manipulation.pick` 0.2.0 on `binding.mock.piper6` — action claim, two
-  postconditions (`grasp_closed`, `grasp_established`), a replay record from the
-  2026-12-01 supervised pick;
-- `precision.align` 0.1.0 (archived) on `binding.mock.armpi5` — measurement
-  claim, `alignment_measured`, a failed 2026-12-05 five-point record.
+```bash
+# in jcheng-skills
+PYTHONPATH=src python3 -m jcheng_skills export-catalog --root . --output catalog.json
+```
 
-Both records are historical replays. The fixture is a contract test, not
-evidence; the record hash is the fixture-record hash, not a claim about the
-original source file.
+The export has 38 `(skill, version, binding)` entries: exact versions, the
+canonical binding hash, profile identity, provider id/version/kind/evidence
+class, claim scope and the required postconditions. It contains no replay
+record and no mutable state. `tests/fixtures/skill_consumer/catalog-export.json`
+is a pinned sample used by the tests.
 
-## 5. Tests
+`consumer_result` is a documented version adapter, not a semantic repair:
 
-`tests/test_skill_consumer.py` (12 tests):
+- it accepts only a `jcheng.skill.result.v1` `replayed` result;
+- it requires the producer's `physical` to be `not_assessed` and requires
+  `record_sha256` and `dataset_sha256` in the replay block;
+- it maps every required postcondition to `not_assessed` because a replay has
+  no current observation;
+- the recorded outcome stays in the replay block.
+
+A producer that claims `physical: verified` on a replay, omits a hash or returns
+a non-replay status is rejected with `producer_contract`/`unsupported_producer`.
+
+The replay identity is checked against the invocation replay block when the
+catalog has no record; a catalog with a record uses that record. The record is
+not duplicated into the resolution export.
+
+## 5. Application action
+
+| Result status | Application action | Why |
+|---|---|---|
+| `succeeded`, `simulated_success`, `replayed` | `continue` | The step produced a terminal result; a replay is evidence, not a new execution |
+| `failed` | `failed` | The step failed; no retry |
+| `rejected` | `rejected` | The request was refused before execution |
+| `cancelled` | `cancelled` | Cancellation is not a safe object state |
+| `unknown`, missing status, `manual_recovery_required` | `operator_required` | The physical state is unknown; an operator must inspect |
+
+`application_action` never retries. The linear engine has no cancel entry
+point and refuses a deadline; the tree supervisor has cancel/deadline. The
+parity boundary is documented in `docs/TASK_ENGINE.md` §16.3.1 and must not be
+described as identical cancellation capability.
+
+## 6. Tests
+
+`tests/test_skill_consumer.py` (25 tests):
 
 - exact resolution, archived version, unknown version, no fallback;
 - duplicate catalog entry and unsupported contract version;
+- exported catalog entries, binding hash stability and provider/binding
+  resolution;
 - replay result passes all consumer rules;
 - stale, inverted and caller-asserted observation age;
 - missing and extra postconditions;
 - run identity and mixed evidence;
 - replay hash and replay physical claim;
 - mock success and unverified action success;
+- producer replay mapping and producer contract gaps;
+- application action for success/failure/rejection/cancel/unknown/operator;
 - invocation identity mismatch;
 - static check that no runtime composition imports the adapter.
 
@@ -92,7 +131,7 @@ Run:
 python3 -m pytest -q tests/test_skill_consumer.py
 ```
 
-## 6. What it does not do
+## 7. What it does not do
 
 - It does not execute a skill, call a provider, open a camera or touch a
   device.
@@ -103,7 +142,7 @@ python3 -m pytest -q tests/test_skill_consumer.py
 - It is not acceptance evidence for the contract; the review dossier
   `jcheng-interfaces` PR #40 records the open conditions.
 
-## 7. Wiring after acceptance
+## 8. Wiring after acceptance
 
 1. Interfaces moves the schema under `schemas/`, regenerates the manifest,
    tags the contract and records the acceptance.

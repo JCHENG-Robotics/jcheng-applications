@@ -13,10 +13,14 @@ All notable changes to this project are documented here. Format based on
   `(skill, version, binding)` and enforce per-postcondition coverage,
   observation freshness, historical replay scope and run-level evidence
   consistency for the unaccepted interfaces proposal. It is not imported by
-  the CLI, `run_supervised` or either engine. Adds 12 contract tests,
-  `docs/SKILL_CONSUMER_ADAPTER.md`, and an SGC six-outcome linear/tree parity
-  test (five exact reports; cancel is tree-only and the linear engine refuses a
-  deadline). No production runtime or contract pin is changed.
+  the CLI, `run_supervised` or either engine. Adds the read-only
+  `export-catalog` consumption (38 exact entries), `build_invocation`,
+  `consumer_result` for a conformant `skill-result.v1` replay, and
+  `application_action` for continue/failed/rejected/cancelled/operator.
+  Adds 25 contract tests, `docs/SKILL_CONSUMER_ADAPTER.md`, and an SGC
+  six-outcome linear/tree parity test (five exact reports; cancel is tree-only
+  and the linear engine refuses a deadline). No production runtime or contract
+  pin is changed.
 - OCU Generation-1 offline task and bounded recovery (2026-12-06): a 10-step
   mock-gateway recipe, a 10-case failure matrix, a 10-run nominal control-flow
   batch, hash-chained run evidence, and `jcheng_applications.recovery` with an

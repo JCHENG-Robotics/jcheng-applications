@@ -64,7 +64,7 @@ class ResolvedSkill:
     required_postconditions: tuple[str, ...]
     profile_id: str
     profile_version: str
-    record: Mapping[str, Any]
+    record: Mapping[str, Any] | None
 
 
 @dataclass(frozen=True)
@@ -72,6 +72,166 @@ class ConsumerVerdict:
     accepted: bool
     reason: str
     checks: tuple[str, ...] = field(default_factory=tuple)
+
+
+APPLICATION_ACTIONS = frozenset(
+    {"continue", "failed", "rejected", "cancelled", "operator_required"}
+)
+
+
+def application_action(result: Mapping[str, Any]) -> str:
+    """Map a validated skill result to the application's next action.
+
+    The application never retries automatically. ``unknown``, a missing
+    terminal status, or an explicit ``manual_recovery_required`` hands control
+    to the operator; ``cancelled`` is not a safe object state.
+    """
+
+    if result.get("manual_recovery_required") is True:
+        return "operator_required"
+    status = result.get("status")
+    if status in {"succeeded", "simulated_success", "replayed"}:
+        return "continue"
+    if status == "failed":
+        return "failed"
+    if status == "rejected":
+        return "rejected"
+    if status == "cancelled":
+        return "cancelled"
+    return "operator_required"
+
+
+def build_invocation(
+    resolved: ResolvedSkill,
+    *,
+    invocation_id: str,
+    run_id: str,
+    observation: Mapping[str, Any],
+    inputs: Mapping[str, Any],
+    timeout_ms: int = 5000,
+    replay: Mapping[str, Any] | None = None,
+) -> dict[str, Any]:
+    """Build a candidate invocation for one resolved skill."""
+
+    document = {
+        "schema_version": SUPPORTED_SCHEMA,
+        "document_type": "invocation",
+        "invocation_id": invocation_id,
+        "run_id": run_id,
+        "idempotency_key": f"{resolved.skill_id}|{resolved.version}|{invocation_id}",
+        "skill": {"id": resolved.skill_id, "version": resolved.version},
+        "binding": {
+            "id": resolved.binding_id,
+            "profile_id": resolved.profile_id,
+            "profile_version": resolved.profile_version,
+            "content_hash": resolved.binding_hash,
+        },
+        "provider": {
+            "id": resolved.provider_id,
+            "version": resolved.provider_version,
+            "kind": resolved.provider_kind,
+            "evidence_class": resolved.evidence_class,
+        },
+        "observation": dict(observation),
+        "inputs": dict(inputs),
+        "timeout_ms": timeout_ms,
+        "cancellation": {"supported": False, "requested": False},
+        "execution_context": {"run_id": run_id, "evidence_class": "replay"},
+    }
+    if replay is not None:
+        document["replay"] = dict(replay)
+    return document
+
+
+def consumer_result(
+    skill_result: Mapping[str, Any],
+    invocation: Mapping[str, Any],
+    resolved: ResolvedSkill,
+) -> dict[str, Any]:
+    """Translate a ``skill-result.v1`` replay result into the candidate shape.
+
+    This is a documented version adapter, not a semantic repair. The producer
+    now sets ``physical: not_assessed`` and exposes ``record_sha256`` and
+    ``dataset_sha256``. A replay has no per-postcondition observation in the
+    skills result, so every required postcondition is ``not_assessed`` here;
+    the recorded outcome stays in the replay block.
+    """
+
+    if skill_result.get("schema_version") != "jcheng.skill.result.v1":
+        raise SkillConsumerError(
+            "unsupported_producer", "skill result is not jcheng.skill.result.v1"
+        )
+    if skill_result.get("status") != "replayed":
+        raise SkillConsumerError(
+            "unsupported_producer", "this adapter maps replay results only"
+        )
+    replay = skill_result.get("replay")
+    if not isinstance(replay, Mapping):
+        raise SkillConsumerError("replay", "producer replay block is missing")
+    for key in ("record_sha256", "dataset_sha256"):
+        if not isinstance(replay.get(key), str):
+            raise SkillConsumerError(
+                "producer_contract", f"producer replay block has no {key}"
+            )
+    if skill_result.get("physical") == "verified":
+        raise SkillConsumerError(
+            "producer_contract", "a replay result claims a verified physical state"
+        )
+    evidence = skill_result.get("evidence", {})
+    if evidence.get("class") != "replay":
+        raise SkillConsumerError(
+            "producer_contract", "a replay result must carry replay evidence"
+        )
+    return {
+        "schema_version": SUPPORTED_SCHEMA,
+        "document_type": "result",
+        "invocation_id": invocation["invocation_id"],
+        "run_id": invocation["run_id"],
+        "skill": invocation["skill"],
+        "binding": invocation["binding"],
+        "provider": invocation["provider"],
+        "claim_scope": "historical",
+        "status": "replayed",
+        "execution": "not_attempted",
+        "physical": "not_assessed",
+        "postcondition_results": [
+            {
+                "id": postcondition,
+                "status": "not_assessed",
+                "evidence": {
+                    "class": "replay",
+                    "simulated": False,
+                    "source": replay["source_repo"],
+                    "note": replay["note"],
+                },
+            }
+            for postcondition in resolved.required_postconditions
+        ],
+        "failure": None,
+        "outputs": dict(skill_result.get("outputs", {})),
+        "evidence": {
+            "class": "replay",
+            "simulated": False,
+            "source": "jcheng-skills replay.recorded",
+            "note": "historical replay; not a new execution",
+        },
+        "replay": {
+            "record_id": replay["record_id"],
+            "record_sha256": replay["record_sha256"],
+            "dataset_id": replay["dataset_id"],
+            "source_repo": replay["source_repo"],
+            "source_commit": replay["source_commit"],
+            "source_path": replay["source_path"],
+            "recorded_status": replay["recorded_status"],
+            "recorded_execution": replay["recorded_execution"],
+            "recorded_physical": replay["recorded_physical"],
+            "recorded_failure": replay["recorded_failure"],
+            "note": replay["note"],
+        },
+        "auto_retry": False,
+        "manual_recovery_required": False,
+        "reason": "historical replay; not a new execution",
+    }
 
 
 class SkillConsumerPort(Protocol):
@@ -153,7 +313,7 @@ class CatalogSkillConsumer:
             required_postconditions=tuple(entry["required_postconditions"]),
             profile_id=str(entry["profile_id"]),
             profile_version=str(entry["profile_version"]),
-            record=entry["record"],
+            record=entry.get("record"),
         )
 
     def invoke(
@@ -161,6 +321,11 @@ class CatalogSkillConsumer:
     ) -> Mapping[str, Any]:
         self._check_invocation(invocation, resolved)
         record = resolved.record
+        if record is None:
+            raise SkillConsumerError(
+                "record_missing",
+                "the resolution catalog carries no replay record",
+            )
         return {
             "schema_version": SUPPORTED_SCHEMA,
             "document_type": "result",
@@ -272,7 +437,7 @@ class CatalogSkillConsumer:
         _check_status(result, resolved)
         checks.append("status")
         if result.get("status") == "replayed":
-            _check_replay(result, resolved)
+            _check_replay(result, resolved, invocation)
             checks.append("replay")
         return ConsumerVerdict(
             accepted=True,
@@ -511,15 +676,27 @@ def _check_evidence(
         )
 
 
-def _check_replay(result: Mapping[str, Any], resolved: ResolvedSkill) -> None:
+def _check_replay(
+    result: Mapping[str, Any],
+    resolved: ResolvedSkill,
+    invocation: Mapping[str, Any],
+) -> None:
     replay = result.get("replay")
     if not isinstance(replay, Mapping):
         raise SkillConsumerError("replay", "replayed requires a replay block")
-    if replay.get("record_id") != resolved.record["record_id"]:
-        raise SkillConsumerError("replay_record", "replay record_id does not match")
-    if replay.get("record_sha256") != resolved.record["record_sha256"]:
+    expected = resolved.record
+    if expected is None:
+        expected = invocation.get("replay")
+    if not isinstance(expected, Mapping):
         raise SkillConsumerError(
-            "replay_hash", "replay record hash does not match the resolved record"
+            "record_missing",
+            "neither the catalog nor the invocation carries a replay record",
         )
-    if replay.get("dataset_id") != resolved.record["dataset_id"]:
+    if replay.get("record_id") != expected.get("record_id"):
+        raise SkillConsumerError("replay_record", "replay record_id does not match")
+    if replay.get("record_sha256") != expected.get("record_sha256"):
+        raise SkillConsumerError(
+            "replay_hash", "replay record hash does not match the expected record"
+        )
+    if replay.get("dataset_id") != expected.get("dataset_id"):
         raise SkillConsumerError("replay_dataset", "replay dataset_id does not match")
