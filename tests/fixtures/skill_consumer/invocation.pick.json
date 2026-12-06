@@ -1,0 +1,52 @@
+{
+  "binding": {
+    "content_hash": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "id": "binding.mock.piper6",
+    "profile_id": "mock.embodiment.piper6",
+    "profile_version": "0.1.0"
+  },
+  "cancellation": {
+    "requested": false,
+    "supported": false
+  },
+  "document_type": "invocation",
+  "execution_context": {
+    "evidence_class": "replay",
+    "run_id": "run-0001"
+  },
+  "idempotency_key": "idem-0001-pick",
+  "inputs": {
+    "target": {
+      "frame": "cell",
+      "type": "pose",
+      "unit": "m",
+      "value": [
+        0.2094,
+        0.1288,
+        0.017
+      ]
+    }
+  },
+  "invocation_id": "inv-0001",
+  "observation": {
+    "generation": 7,
+    "max_age_ms": 100,
+    "received_stamp": 100.04,
+    "source": "jcheng-perception scene_state",
+    "source_stamp": 100.0,
+    "valid": true
+  },
+  "provider": {
+    "evidence_class": "replay",
+    "id": "replay.recorded",
+    "kind": "replay",
+    "version": "0.1.0"
+  },
+  "run_id": "run-0001",
+  "schema_version": "jcheng.skill-consumer.v1",
+  "skill": {
+    "id": "manipulation.pick",
+    "version": "0.2.0"
+  },
+  "timeout_ms": 5000
+}

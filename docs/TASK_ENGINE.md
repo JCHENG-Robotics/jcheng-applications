@@ -746,6 +746,25 @@ State is `Planned` for every row; this document does not claim a pass.
 | T-D09 | Extra ticks while a leaf is `RUNNING` | Tick count does not change the call log | L2 |
 | T-D10 | Stop receipt: legacy, explicit S2, invalid fields, stop failure, no stop | S1/S2 recorded exactly; physical only `unverified`; no level on failure; both engines agree | L1/L2 |
 
+### 16.3.1 SGC six-outcome parity (2026-12-06)
+
+`tests/test_engine_parity_sgc.py` names the SGC six directly and compares the
+complete `RunReport` (fixed clock) for the five outcomes both engines share:
+
+| Outcome | Linear | Tree | Parity |
+|---|---|---|---|
+| Success (`COMPLETED`, bus verified) | `SUCCEEDED` | `SUCCEEDED` | exact report |
+| Failure (`REJECTED`) | `FAILED`, one stop | `FAILED`, one stop | exact report |
+| Timeout (`TIMEOUT`) | `INDETERMINATE`, operator required | `INDETERMINATE`, operator required | exact report |
+| Unknown (`UNKNOWN`) | `INDETERMINATE`, operator required | `INDETERMINATE`, operator required | exact report |
+| Operator takeover (`STOP_LATCHED`) | `ABORTED`, operator required | `ABORTED`, operator required | exact report |
+| Cancel | no cancel entry point; a deadline is refused | supervisor cancel + one stop, `CANCELED` | **intentional asymmetry** |
+
+Cancellation is a tree-supervisor capability; the linear engine fails closed by
+refusing a deadline rather than pretending to support it. `TaskRunner` has no
+`cancel` method, and the test asserts both facts. The other five outcomes are
+exact, including the stop count and the `operator_required` flag.
+
 ### 16.4 Supervisor and concurrency
 
 | ID | Test | Proves | Level |
