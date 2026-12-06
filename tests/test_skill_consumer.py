@@ -18,6 +18,9 @@ import pytest
 from jcheng_applications.skill_consumer import (
     CatalogSkillConsumer,
     SkillConsumerError,
+    application_action,
+    build_invocation,
+    consumer_result,
 )
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -214,3 +217,158 @@ def test_adapter_is_not_wired_into_a_runtime_composition() -> None:
     for name in ("cli.py", "supervised.py", "runner.py", "tree/runtime.py"):
         text = (source / name).read_text(encoding="utf-8")
         assert "skill_consumer" not in text, name
+
+
+EXPORT = json.loads(
+    (FIXTURE / "catalog-export.json").read_text(encoding="utf-8")
+)
+RECORD_SHA = "sha256:" + "e" * 64
+DATASET_SHA = "sha256:" + "f" * 64
+
+
+def _exported() -> CatalogSkillConsumer:
+    return CatalogSkillConsumer(EXPORT)
+
+
+def _observation() -> dict:
+    return {
+        "source": "jcheng-perception scene_state",
+        "source_stamp": 100.0,
+        "received_stamp": 100.040,
+        "generation": 7,
+        "valid": True,
+        "max_age_ms": 100,
+    }
+
+
+def _invocation(consumer: CatalogSkillConsumer, resolved):
+    return build_invocation(
+        resolved,
+        invocation_id="e2e-inv",
+        run_id="e2e-run",
+        observation=_observation(),
+        inputs={"replay_record": {"type": "text", "unit": "text", "value": "r"}},
+        replay={
+            "record_id": "rec.grasp.close581-20261201",
+            "record_sha256": RECORD_SHA,
+            "dataset_id": "gen1.replay.20261206",
+        },
+    )
+
+
+def _producer_result() -> dict:
+    return {
+        "schema_version": "jcheng.skill.result.v1",
+        "status": "replayed",
+        "execution": "not_attempted",
+        "physical": "not_assessed",
+        "outputs": {"verdict": "verified"},
+        "evidence": {"class": "replay", "simulated": False, "source": "x", "note": "x"},
+        "replay": {
+            "record_id": "rec.grasp.close581-20261201",
+            "record_sha256": RECORD_SHA,
+            "dataset_sha256": DATASET_SHA,
+            "dataset_id": "gen1.replay.20261206",
+            "source_repo": "jcheng-system",
+            "source_commit": "3a23816",
+            "source_path": "deploy/piper-cell/evidence/20261201_pick_place/README.md",
+            "recorded_status": "succeeded",
+            "recorded_execution": "completed",
+            "recorded_physical": "verified",
+            "recorded_failure": None,
+            "note": "historical replay",
+        },
+    }
+
+
+def test_exported_catalog_resolves_exact_versions_and_providers() -> None:
+    consumer = _exported()
+    active = consumer.resolve(
+        "manipulation.pick", "0.2.0", "binding.mock.piper6"
+    )
+    assert active.provider_id == "replay.recorded"
+    assert active.provider_version == "0.1.0"
+    assert active.provider_kind == "replay"
+    assert active.evidence_class == "replay"
+    assert active.required_postconditions == ("grasp_closed", "grasp_established")
+    archived = consumer.resolve(
+        "manipulation.pick", "0.1.0", "binding.mock.piper6"
+    )
+    assert archived.required_postconditions == ("grasp_established",)
+    with pytest.raises(SkillConsumerError) as error:
+        consumer.resolve("manipulation.pick", "9.9.9", "binding.mock.piper6")
+    assert error.value.code == "unknown_skill_version"
+
+
+def test_exported_catalog_binding_hashes_are_stable() -> None:
+    consumer = _exported()
+    first = consumer.resolve("manipulation.pick", "0.2.0", "binding.mock.piper6")
+    second = consumer.resolve("manipulation.pick", "0.2.0", "binding.mock.piper6")
+    assert first.binding_hash == second.binding_hash
+    assert first.binding_hash.startswith("sha256:")
+    assert len(first.binding_hash) == 71
+
+
+def test_consumer_result_maps_a_conformant_producer_replay() -> None:
+    consumer = _exported()
+    resolved = consumer.resolve(
+        "verification.verify_grasp", "0.1.0", "binding.mock.piper6"
+    )
+    invocation = _invocation(consumer, resolved)
+    document = consumer_result(_producer_result(), invocation, resolved)
+    assert document["physical"] == "not_assessed"
+    assert document["claim_scope"] == "historical"
+    assert all(
+        item["status"] == "not_assessed"
+        for item in document["postcondition_results"]
+    )
+    verdict = consumer.validate_result(invocation, document, resolved)
+    assert verdict.accepted is True
+    assert application_action(document) == "continue"
+
+
+def test_consumer_result_rejects_producer_contract_gaps() -> None:
+    consumer = _exported()
+    resolved = consumer.resolve(
+        "verification.verify_grasp", "0.1.0", "binding.mock.piper6"
+    )
+    invocation = _invocation(consumer, resolved)
+
+    physical = _producer_result()
+    physical["physical"] = "verified"
+    with pytest.raises(SkillConsumerError) as error:
+        consumer_result(physical, invocation, resolved)
+    assert error.value.code == "producer_contract"
+
+    missing = _producer_result()
+    del missing["replay"]["record_sha256"]
+    with pytest.raises(SkillConsumerError) as error:
+        consumer_result(missing, invocation, resolved)
+    assert error.value.code == "producer_contract"
+
+    succeeded = _producer_result()
+    succeeded["status"] = "succeeded"
+    with pytest.raises(SkillConsumerError) as error:
+        consumer_result(succeeded, invocation, resolved)
+    assert error.value.code == "unsupported_producer"
+
+
+@pytest.mark.parametrize(
+    ("status", "manual", "expected"),
+    [
+        ("succeeded", False, "continue"),
+        ("simulated_success", False, "continue"),
+        ("replayed", False, "continue"),
+        ("failed", False, "failed"),
+        ("rejected", False, "rejected"),
+        ("cancelled", False, "cancelled"),
+        ("unknown", True, "operator_required"),
+        ("unknown", False, "operator_required"),
+        (None, False, "operator_required"),
+    ],
+)
+def test_application_action_is_fail_closed(
+    status: str | None, manual: bool, expected: str
+) -> None:
+    result = {"status": status, "manual_recovery_required": manual}
+    assert application_action(result) == expected

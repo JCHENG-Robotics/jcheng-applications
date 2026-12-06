@@ -57,7 +57,8 @@ jcheng-applications/
 │   ├── REFERENCE_INTEGRATION.md    # 固定产物参考集成与单元匹配
 │   ├── ORE_SORTING_MOCK_TASK.md    # mock 网关上的八用例合成任务
 │   ├── TASK_ENGINE.md              # 设计：树执行器、监督器与策略选择
-│   └── M1_5_VALIDATION.md          # py_trees 隔离技术验证报告
+│   ├── M1_5_VALIDATION.md          # py_trees 隔离技术验证报告
+│   └── SKILL_CONSUMER_ADAPTER.md   # 隔离的候选消费者适配器（契约未接受）
 ├── recipes/
 │   ├── example-supervised-transfer.yaml  # v0.1 离线示例；不是硬件程序
 │   └── example-declared-branch.yaml      # v0.2 facts/分支示例；mock 尺寸值
@@ -72,6 +73,7 @@ jcheng-applications/
 │   ├── core/                       # 共享预检、命令、分类、提交与 stop-once
 │   ├── tree/                       # 可选 py_trees 引擎 + 独立 Run Supervisor
 │   ├── runner.py                   # 基于共享核心的失败关闭线性运行器
+│   ├── skill_consumer.py           # 隔离的候选消费者适配器（未接入）
 │   └── cli.py                      # validate/plan/check/run 命令行
 ├── tests/                          # 契约、配方、传输、租约、树、受监督运行与离线集成测试
 ├── scripts/check_repo_gate.sh      # 仓库门禁（本地与 CI）
