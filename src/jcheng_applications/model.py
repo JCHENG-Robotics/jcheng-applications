@@ -26,9 +26,14 @@ CONTRACT_HASH = (
 )
 INTERFACES_RANGE = ">=0.8,<0.9"
 SYSTEM_API_RANGE = ">=0.1,<0.2"
+# RSH-07: the minor must agree with INTERFACES_RANGE and the pinned hash. It was
+# 6 while the range said >=0.8,<0.9, so the range check rejected the deployed
+# 0.8 contract. `contract_in_range` now derives the accepted minor from the
+# range floor rather than a second, conflicting constant.
+CONTRACT_MINOR = 8
 CONTRACT_VERSION: dict[str, Any] = {
     "major": 0,
-    "minor": 6,
+    "minor": CONTRACT_MINOR,
     "patch": 0,
     "contract_hash": CONTRACT_HASH,
 }

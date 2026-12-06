@@ -65,7 +65,7 @@ class ScriptedGateway:
     def contract(self) -> ContractInfo:
         return ContractInfo(
             major=0,
-            minor=6,
+            minor=8,
             patch=0,
             contract_hash=CONTRACT_HASH,
             profile_hash="profile-ocu-offline",
