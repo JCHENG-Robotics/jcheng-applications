@@ -10,7 +10,7 @@ description: >-
   Single-joint approach followed by an optional declared branch when the
   measured first joint has moved at least 0.02 rad. Placeholder values only;
   not a hardware program.
-contract_hash: "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3"
+contract_hash: "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f"
 scopes: [arm]
 facts:
   joint1_moved:

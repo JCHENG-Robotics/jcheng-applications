@@ -36,7 +36,7 @@ def _contract_payload(*, contract_hash: str = CONTRACT_HASH) -> dict[str, Any]:
     return {
         "contract": {
             "major": 0,
-            "minor": 8,
+            "minor": 9,
             "patch": 0,
             "contract_hash": contract_hash,
         },
