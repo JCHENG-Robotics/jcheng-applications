@@ -9,7 +9,7 @@ description: >-
   Ten-step offline pick/transfer/insert sequence: home, approach, pre-grasp,
   close, lift, transfer, insert, release, retreat, park. Placeholder values for
   mock-gateway orchestration and recovery tests only.
-contract_hash: "sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3"
+contract_hash: "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f"
 scopes: [arm, gripper]
 steps:
   - name: load-home
