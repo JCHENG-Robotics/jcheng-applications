@@ -8,11 +8,15 @@
 > Execution Core and added an opt-in py_trees engine with an independent Run
 > Supervisor. S3 v0 declared branches and a three-valued selector run on both
 > engines with positional arm facts; WAITING_FOR_OPERATOR and the derived-plan
-> guard are complete. The contract is pinned to `jcheng-interfaces` v0.8.0, and
+> guard are complete. The earlier v0.8.0 baseline is documented below, and
 > an offline ArmPi Ultra × ore_sorting reference plus an eight-case mock
 > ore-sorting task with acceptance gates run over the loopback mock gateway.
 > The default remains linear and py_trees is an optional extra pending licence
 > review.
+
+## Main branch (2026-12-07)
+
+Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.yaml](capability.yaml) ([#37](https://github.com/JCHENG-Robotics/jcheng-applications/pull/37), 2026-12-07). Existing release and hardware evidence keeps its original scope. The [isolated skill consumer](docs/SKILL_CONSUMER_ADAPTER.md) resolves exact versions and maps replay outcomes ([#36](https://github.com/JCHENG-Robotics/jcheng-applications/pull/36)). The default execution engines are unchanged. Production integration remains open.
 
 ## Current state
 
@@ -40,7 +44,7 @@
 | Milestone | Scope | State | Exit criterion | Evidence |
 |---|---|---|---|---|
 | M0 | Repository scaffold and admission manifest | Complete (2026-11-26) | The document set, gate and CI `applications-gate` pass; the manifest claims no runtime surface | `evidence/20261126_scaffold/` |
-| M1 | Offline orchestration core | Complete (2026-11-26) | Recipes validate against the pinned contract (currently v0.8.0); plans are deterministic; the runner refuses bad authorization, contract, safety and lease preconditions and never retries an indeterminate step; no transport exists | `src/jcheng_applications/`; `tests/test_recipe.py`, `tests/test_gateway.py`, `tests/test_runner.py` |
+| M1 | Offline orchestration core | Complete (2026-11-26) | Recipes validate against the pinned contract; plans are deterministic; the runner refuses bad authorization, contract, safety and lease preconditions and never retries an indeterminate step; no transport exists | `src/jcheng_applications/`; `tests/test_recipe.py`, `tests/test_gateway.py`, `tests/test_runner.py` |
 | M1.5 | Isolated task-engine technical validation (parallel, does not gate M2) | Complete, opt-in (2026-11-26); licence review open | The Shared Execution Core is extracted and both drivers call it. The opt-in py_trees engine and independent Run Supervisor are built: one in-flight step, deadline/cancel/one-stop, L3 tree run, and an 11-case failure differential. The default remains linear; py_trees is an optional `tree` extra with the licence review open. T-C06 is verified: 12 cases produce an exact `RunReport` match | `src/jcheng_applications/tree/`; `tests/test_tree_runtime.py`; `tests/test_tree_regression.py`; `evidence/20261126_m1_5_tree/`; `evidence/20261126_t_c06/`; `docs/M1_5_VALIDATION.md` |
 | M2 | Read-only gateway client and admission | Complete (2026-11-26) | The client implements `GET /v1/health`, `/v1/contract`, `/v1/state` and `/v1/safety` with bounded timeouts, GET-only behavior, no retry and no fallback; contract-mismatch and unreachable refusal are tested against a loopback mock. CI `applications-gate` passed | `src/jcheng_applications/transport.py`; `tests/test_transport.py`; `evidence/20261126_m2_transport/`; [CI run 45748905495](https://github.com/JCHENG-Robotics/jcheng-applications/actions/runs/45748905495) |
 | M3 | Supervised execution of one recipe | Complete, mock/L3 (2026-11-26) | A session-bound run acquires and releases the system lease, submits one recipe with stable idempotency keys, honours stop and pre-emption, records S1/S2 stop confirmation when the gateway sends the optional R5 fields, produces a persisted hash-chained run report and a read-only `verify` audit; proven against the real `jcheng-system` gateway process with `MockStack` (L3), no robot. The deployed gateway still needs C1–C5 before M4, and `JOINT_STEP` is single-joint in the system profile | `src/jcheng_applications/write_transport.py`, `lease.py`, `runstore.py`, `supervised.py`; `evidence/20261126_m3_supervised/`; `tests/test_stop_confirmation.py` |

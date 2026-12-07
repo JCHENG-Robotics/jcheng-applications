@@ -9,7 +9,7 @@
 > execution core is extracted; an opt-in M1.5 py_trees engine and independent
 > Run Supervisor are available behind `--engine tree`. S3 v0 declared branches
 > and a three-valued selector run on both engines with positional arm facts.
-> The contract is pinned to `jcheng-interfaces` v0.8.0, adopted in four steps
+> The v0.8.0 baseline was adopted in four steps
 > (v0.5.0 → v0.6.0 → v0.7.0 → v0.8.0) through 2026-12-02; v0.8.0 adds the
 > lease/safety generation and stop-kind fields, which this client transports
 > without enforcing them. An offline ArmPi Ultra ×
@@ -26,6 +26,10 @@ not the operator console — that is [`jcheng-studio`](https://github.com/JCHENG
 and it is not a motion authority. The system layer owns the lease, deadman,
 limits, stop latch and the single motion entry point; the application only
 proposes one step at a time and reports what the gateway answered.
+
+## Main branch (2026-12-07)
+
+Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.yaml](capability.yaml) ([#37](https://github.com/JCHENG-Robotics/jcheng-applications/pull/37), 2026-12-07). The [isolated skill consumer](docs/SKILL_CONSUMER_ADAPTER.md) resolves exact versions and maps replay outcomes ([#36](https://github.com/JCHENG-Robotics/jcheng-applications/pull/36)). The default execution engines are unchanged.
 
 ## Scope and boundary
 
