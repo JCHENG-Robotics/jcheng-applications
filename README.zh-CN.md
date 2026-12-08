@@ -7,7 +7,7 @@
 > 运行器、M2 只读传输，以及 M3 面向 mock 网关的受监督 `run`。共享执行核心
 > 已抽取；M1.5 py_trees 引擎与独立 Run Supervisor 作为可选 `--engine tree`
 > 提供。S3 v0 的声明分支与三值选择器在两个引擎上都使用位置索引 arm 事实。
-> 契约固定到 `jcheng-interfaces` v0.8.0，经 v0.5.0 → v0.6.0 → v0.7.0 → v0.8.0
+> 原契约基线 `jcheng-interfaces` v0.8.0 经 v0.5.0 → v0.6.0 → v0.7.0 → v0.8.0
 > 四步于 2026-12-02 完成；v0.8.0 增加租约/安全代次与停止类型字段，本客户端只
 > 原样传输、尚未据此拦截。离线 ArmPi Ultra × ore_sorting
 > 参考集成，以及带验收门禁的八用例 mock 选矿任务，全部在回环 mock 网关上运行。
@@ -19,6 +19,10 @@
 操作台——操作台是 [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio)——
 也不是运动权威。控制租约、deadman、限幅、停止锁存与唯一运动入口都属于系统层；
 应用只逐步提出请求，并原样报告网关的回答。
+
+## 主线进展（2026-12-07）
+
+主线已在 [capability.yaml](capability.yaml) 中固定 `jcheng-interfaces` v0.9.0（`sha256:e2688e93…`，2026-12-07，[#37](https://github.com/JCHENG-Robotics/jcheng-applications/pull/37)）。 [隔离的技能消费适配器](docs/SKILL_CONSUMER_ADAPTER.md)解析精确版本并映射回放结果，默认执行引擎未改动。
 
 ## 范围与边界
 

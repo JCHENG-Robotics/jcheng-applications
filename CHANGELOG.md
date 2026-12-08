@@ -6,6 +6,8 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.yaml](capability.yaml) ([#37](https://github.com/JCHENG-Robotics/jcheng-applications/pull/37), 2026-12-07).
+
 ### Added
 
 - Isolated skill consumer adapter candidate (2026-12-06): a transport-free

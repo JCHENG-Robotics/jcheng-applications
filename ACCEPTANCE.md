@@ -14,6 +14,10 @@
 > No hardware is used, no deployed gateway is contacted and no robot motion is
 > claimed.
 
+## Main branch (2026-12-07)
+
+Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.yaml](capability.yaml) ([#37](https://github.com/JCHENG-Robotics/jcheng-applications/pull/37), 2026-12-07). The repository CI passed on the updated main commit. The dated evidence below retains its original contract version and scope. The adapter remains limited to offline evidence.
+
 ## 1. Gates
 
 | Gate | Command | Level | Result | Evidence |
