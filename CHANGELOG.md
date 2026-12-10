@@ -6,6 +6,10 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- Documentation sync through 2026-12-10: README, roadmap and acceptance now
+  record the v0.9.0 pin as the current baseline and the 2026-12-10 local gate
+  and suite results. No code, recipe, contract pin or evidence changed.
+
 - Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.yaml](capability.yaml) ([#37](https://github.com/JCHENG-Robotics/jcheng-applications/pull/37), 2026-12-07).
 
 ### Added
