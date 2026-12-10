@@ -1,6 +1,7 @@
 # jcheng-applications roadmap
 
-> Status: **v0.2.0 release candidate** as of 2026-12-03. The offline orchestration core and the
+> Status: **v0.2.0 release candidate** as of 2026-12-10, pin
+> `jcheng-interfaces` v0.9.0. The offline orchestration core and the
 > M2 read-only transport are complete and CI-green. M3 supervised execution is
 > complete **on the mock** (L3: real gateway process + MockStack); the deployed
 > gateway and hardware remain M4. The task-engine design is **In progress** in
@@ -14,6 +15,10 @@
 > The default remains linear and py_trees is an optional extra pending licence
 > review.
 
+## Main branch (2026-12-10)
+
+No orchestration code changed after the 2026-12-07 sync. Main retains the `jcheng-interfaces` v0.9.0 pin (`sha256:e2688e93…`); the repository gate and the 256-passed/6-skipped suite pass locally on the 2026-12-10 `origin/main` tree. The skill consumer adapter stays offline and outside the execution path, and production integration remains open.
+
 ## Main branch (2026-12-07)
 
 Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.yaml](capability.yaml) ([#37](https://github.com/JCHENG-Robotics/jcheng-applications/pull/37), 2026-12-07). Existing release and hardware evidence keeps its original scope. The [isolated skill consumer](docs/SKILL_CONSUMER_ADAPTER.md) resolves exact versions and maps replay outcomes ([#36](https://github.com/JCHENG-Robotics/jcheng-applications/pull/36)). The default execution engines are unchanged. Production integration remains open.
@@ -23,7 +28,7 @@ Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.y
 | Item | State | Evidence |
 |---|---|---|
 | Admission manifest (`capability.yaml`) | Complete (2026-11-26) | `capability.yaml`; `tests/test_contract.py` |
-| Contract pin (`jcheng-interfaces` v0.8.0; `>=0.8,<0.9`) | Complete (2026-12-02) | `capability.yaml`; `tests/test_contract.py`; `docs/INTEGRATION.md` |
+| Contract pin (`jcheng-interfaces` v0.9.0; `>=0.9,<0.10`) | Complete (2026-12-07) | `capability.yaml`; `tests/test_contract.py`; `docs/INTEGRATION.md` |
 | Offline ArmPi Ultra × ore_sorting reference | Complete, offline/synthetic (2026-11-28) | `scripts/armpi_ore_sorting_reference.py`; `tests/integration/test_armpi_ore_sorting_reference.py`; `docs/REFERENCE_INTEGRATION.md` |
 | Eight-case mock ore-sorting task and acceptance gates | Complete, mock/L2 (2026-11-28) | `scripts/ore_sorting_mock_task.py`; `tests/integration/test_ore_sorting_mock_task.py`; `docs/ORE_SORTING_MOCK_TASK.md` |
 | Recipe model, validation and deterministic planning | Complete (2026-11-26) | `src/jcheng_applications/model.py`; `tests/test_recipe.py` |
@@ -116,8 +121,8 @@ exercises this path on the mock without any workaround.
 
 ## Dependencies
 
-- `jcheng-interfaces` `>=0.8,<0.9`; contract hash
-  `sha256:bbaf1edc9142c928443609fb8845ef21c79d2d131cac4761ab5f24be7eb817e3`.
+- `jcheng-interfaces` `>=0.9,<0.10`; contract hash
+  `sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f`.
 - `jcheng-system` API `>=0.1,<0.2`; the gateway is the only robot-facing path
   and the system layer is the only origin of motion.
 - `jcheng-studio` owns the human-facing session authorization and diagnostics.
