@@ -1,0 +1,69 @@
+# SCEN-01 fixed-cell single-part transfer recipe (E07 draft).
+#
+# Placeholder joint targets only: not calibrated, not site-authorized and not a
+# hardware program. Execution goes only through the approved System gateway
+# entry under its lease, limits and stop latch. Related declarations:
+#   scenario: jcheng-scenarios fixed_cell_transfer 0.1.0
+#   device snapshot: agilex.piper-x content_hash
+#     sha256:3e2021a535d32d6abbe6008541b31fd80373a3f4ed0b3e3a91a560664819a5ac
+#   gripper snapshot: agilex.agx-gripper 0.2.0
+#   protocol: E03 draft (N=10, min_success=9 pending sign-off)
+# A supervised run's run_id is the formal trial_id; each step records the
+# gateway intent_id (operation ID). Physical seat verdict comes from the
+# independent Perception witness, never from this recipe or gateway acceptance.
+name: piper-fixed-cell-transfer
+version: 0.1.0
+description: >-
+  Five-step offline draft for a single-part fixed-cell transfer: approach,
+  grasp, seat into the locating fixture, release and retreat. Placeholder
+  targets only; no calibrated pose and no hardware authorization.
+contract_hash: "sha256:e2688e9370382127d5886f3d50bfae37caed244a1eb8ce24cf27e94be44cd74f"
+scopes: [arm, gripper]
+steps:
+  - name: approach-pick
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+      target_positions: [0.0, 0.2, -0.1, 0.0, 0.0, 0.0]
+      max_velocity_rad_s: 0.4
+      verify_bus: true
+  - name: grasp
+    kind: GRIPPER
+    profile: gripper
+    scopes: [gripper]
+    params:
+      gripper:
+        position_rad: 0.02
+        max_velocity_rad_s: 0.5
+        duration_s: 1.0
+        verify_bus: true
+  - name: seat-fixture
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+      target_positions: [0.05, 0.2, -0.12, 0.0, 0.0, 0.1]
+      max_velocity_rad_s: 0.3
+      verify_bus: true
+  - name: release
+    kind: GRIPPER
+    profile: gripper
+    scopes: [gripper]
+    params:
+      gripper:
+        position_rad: 0.08
+        max_velocity_rad_s: 0.5
+        duration_s: 1.0
+        verify_bus: true
+  - name: retreat
+    kind: JOINT_STEP
+    profile: step
+    scopes: [arm]
+    params:
+      joint_names: [joint1, joint2, joint3, joint4, joint5, joint6]
+      target_positions: [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      max_velocity_rad_s: 0.3
+      verify_bus: true
