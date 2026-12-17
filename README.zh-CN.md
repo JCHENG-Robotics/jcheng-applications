@@ -2,7 +2,7 @@
 
 **简体中文** | [English](README.md)
 
-> 状态：**实验性**，2026-12-10。版本 0.2.0 release candidate，固定
+> 状态：**实验性**，2026-12-17。版本 0.2.0 release candidate，固定
 > `jcheng-interfaces` v0.9.0（2026-12-07）。
 > 准入骨架加任务编排核心：配方校验、确定性规划、面向抽象网关端口的失败关闭
 > 运行器、M2 只读传输，以及 M3 面向 mock 网关的受监督 `run`。共享执行核心
@@ -20,6 +20,10 @@
 操作台——操作台是 [`jcheng-studio`](https://github.com/JCHENG-Robotics/jcheng-studio)——
 也不是运动权威。控制租约、deadman、限幅、停止锁存与唯一运动入口都属于系统层；
 应用只逐步提出请求，并原样报告网关的回答。
+
+## 主线进展（2026-12-17）
+
+主线新增 E07 草稿配方 PiPER 固定单元搬运（[#40](https://github.com/JCHENG-Robotics/jcheng-applications/pull/40)，2026-12-17）：`recipes/piper-fixed-cell-transfer.yaml` 是五步占位 `JOINT_STEP`/`GRIPPER` 配方（`approach-pick`、`grasp`、`seat-fixture`、`release`、`retreat`），绑定 `jcheng-interfaces` v0.9.0 契约与 SCEN-01 `fixed_cell_transfer` 0.1.0 声明。目标位置仅为占位：未标定、未获站点授权，也不是硬件程序。离线测试覆盖配方加载、确定性规划，以及在 mock 网关上运行的受监督测试（绑定试验 `run_id`、会话与每步 intent id）。2026-12-17 本地门禁：仓库门禁通过；**258 通过，6 跳过**；不使用硬件。
 
 ## 主线进展（2026-12-10）
 
@@ -177,7 +181,8 @@ DDS，也不自行执行运动。退出码：0 `SUCCEEDED`，1 `FAILED`/`ABORTED
 
 | 声明 | 状态 | 证据 |
 |---|---|---|
-| 仓库门禁、文档集、单元与集成测试通过 | 已验证（L0/L1，2026-12-10） | `scripts/check_repo_gate.sh`；`python3 -m pytest -q`（256 通过，6 跳过）；`python3 -m pytest tests/integration -q`（32 通过） |
+| 仓库门禁、文档集、单元与集成测试通过 | 已验证（L0/L1，2026-12-17） | `scripts/check_repo_gate.sh`；`python3 -m pytest -q`（258 通过，6 跳过）；`python3 -m pytest tests/integration -q`（32 通过） |
+| PiPER 固定单元搬运草稿配方 | 草稿，仅离线/mock（2026-12-17）：关节目标为占位；可确定性加载与规划；mock 受监督运行绑定试验 `run_id`、会话与每步 intent id；未标定、未获站点授权 | `recipes/piper-fixed-cell-transfer.yaml`；`tests/test_piper_fixed_cell_recipe.py` |
 | 准入清单、配方与测试固定 `jcheng-interfaces` v0.9.0（`>=0.9,<0.10`）及其契约哈希 | 已验证（L0/L1，2026-12-07） | `capability.yaml`；`tests/test_contract.py`；`docs/INTEGRATION.md` |
 | 离线 ArmPi Ultra × ore_sorting 参考：固定设备快照与场景需求、能力匹配、确定性计划、mock 租约/停止、合成样本 | 已验证（L2，2026-11-28） | `tests/integration/test_armpi_ore_sorting_reference.py`；`docs/REFERENCE_INTEGRATION.md` |
 | 八用例 mock 选矿任务：normal、no-target、unreachable、grasp-failure、timeout、authorization-failure、stop-request 与 capability-unmet 分类，失败时一次停止，PASS/FAIL/INCONCLUSIVE 基准区分 | 已验证（L2，2026-11-28） | `tests/integration/test_ore_sorting_mock_task.py`；`docs/ORE_SORTING_MOCK_TASK.md` |
