@@ -6,6 +6,15 @@ All notable changes to this project are documented here. Format based on
 
 ## [Unreleased]
 
+- **2026-12-17 (E07 draft).** Added `recipes/piper-fixed-cell-transfer.yaml`, a
+  five-step placeholder `JOINT_STEP`/`GRIPPER` recipe bound to the
+  `jcheng-interfaces` v0.9.0 contract and SCEN-01 `fixed_cell_transfer` 0.1.0,
+  with offline load/plan and mock-gateway tests binding the trial `run_id`,
+  session and per-step intent ids. Targets are placeholders only: not
+  calibrated, not site-authorized and not a hardware program. Documentation
+  sync through 2026-12-17 records the draft recipe; local gate OK, 258 passed,
+  6 skipped.
+
 - Documentation sync through 2026-12-10: README, roadmap and acceptance now
   record the v0.9.0 pin as the current baseline and the 2026-12-10 local gate
   and suite results. No code, recipe, contract pin or evidence changed.

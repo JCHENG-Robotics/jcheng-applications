@@ -1,6 +1,6 @@
 # jcheng-applications roadmap
 
-> Status: **v0.2.0 release candidate** as of 2026-12-10, pin
+> Status: **v0.2.0 release candidate** as of 2026-12-17, pin
 > `jcheng-interfaces` v0.9.0. The offline orchestration core and the
 > M2 read-only transport are complete and CI-green. M3 supervised execution is
 > complete **on the mock** (L3: real gateway process + MockStack); the deployed
@@ -14,6 +14,16 @@
 > ore-sorting task with acceptance gates run over the loopback mock gateway.
 > The default remains linear and py_trees is an optional extra pending licence
 > review.
+
+## Main branch (2026-12-17)
+
+The E07 draft PiPER fixed-cell transfer recipe (#40, 2026-12-17) adds
+`recipes/piper-fixed-cell-transfer.yaml` and an offline mock-gateway test. It
+is a five-step placeholder `JOINT_STEP`/`GRIPPER` recipe bound to the
+`jcheng-interfaces` v0.9.0 contract and SCEN-01 `fixed_cell_transfer` 0.1.0.
+Targets are not calibrated or site-authorized; no hardware program exists and
+no orchestration runtime changed. Local gate on 2026-12-17: OK, 258 passed,
+6 skipped.
 
 ## Main branch (2026-12-10)
 
@@ -42,6 +52,7 @@ Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.y
 | Shared Execution Core | Complete, local (2026-11-26); T-C06 partially verified | `src/jcheng_applications/core/`; `tests/test_core.py`; `evidence/20261126_shared_core/` |
 | Production tree runtime and Run Supervisor | Complete, opt-in (2026-11-26) | `src/jcheng_applications/tree/`; `tests/test_tree_runtime.py`; `evidence/20261126_m1_5_tree/` |
 | Declared branches, three-valued guards and selection records | In progress: v0 on linear + tree; WAITING/derived complete; named/gripper facts open (2026-11-26) | `tests/test_branches.py`; `tests/test_tree_branches.py`; `tests/test_waiting.py`; `tests/test_derived.py`; `evidence/20261126_s3_branches/` |
+| PiPER fixed-cell transfer draft recipe | Draft, offline/mock only (2026-12-17): placeholder targets; not calibrated or site-authorized | `recipes/piper-fixed-cell-transfer.yaml`; `tests/test_piper_fixed_cell_recipe.py` |
 | Hardware acceptance | Not started | — |
 
 ## Milestones

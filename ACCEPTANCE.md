@@ -1,10 +1,10 @@
 # Acceptance report — jcheng-applications
 
-> Status: **pass** as of 2026-12-10 for the v0.1.0 evidence set, limited to the
+> Status: **pass** as of 2026-12-17 for the v0.1.0 evidence set, limited to the
 > offline/mock/L3
 > scope. Version 0.2.0 release candidate reuses this evidence; the contract pin
-> is now `jcheng-interfaces` v0.9.0. Local gates on the 2026-12-10 `origin/main`
-> tree: repository gate OK; 256 passed, 6 skipped.
+> is now `jcheng-interfaces` v0.9.0. Local gates on the 2026-12-17 tree:
+> repository gate OK; 258 passed, 6 skipped.
 > Operator: JerichoCheng. Reviewer: pending.
 > Scope: repository scaffold, offline orchestration core, M2 read-only transport,
 > M3 supervised run against the real system mock gateway, the S3
@@ -14,6 +14,10 @@
 > reference and the eight-case mock ore-sorting task with acceptance gates.
 > No hardware is used, no deployed gateway is contacted and no robot motion is
 > claimed.
+
+## Main branch (2026-12-17)
+
+The repository gate and the full suite (258 passed, 6 skipped) pass locally on 2026-12-17. The E07 draft PiPER fixed-cell transfer recipe ([#40](https://github.com/JCHENG-Robotics/jcheng-applications/pull/40), 2026-12-17) adds `recipes/piper-fixed-cell-transfer.yaml`, a five-step placeholder `JOINT_STEP`/`GRIPPER` recipe bound to the `jcheng-interfaces` v0.9.0 contract and SCEN-01 `fixed_cell_transfer` 0.1.0. Offline tests cover recipe loading, deterministic planning and a mock-gateway supervised run binding the trial `run_id`, session and per-step intent ids. Targets are placeholders only: not calibrated, not site-authorized and not hardware evidence. No orchestration runtime changed.
 
 ## Main branch (2026-12-10)
 
@@ -27,9 +31,10 @@ Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.y
 
 | Gate | Command | Level | Result | Evidence |
 |---|---|---|---|---|
-| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local, 2026-12-10 |
-| Unit tests (with tree extra) | `python3 -m pytest -q` | L1 | pass (256 passed, 6 skipped) | `tests/`; local run 2026-12-10 |
-| Offline integration tests | `python3 -m pytest tests/integration -q` | L1/L2 | pass (32 tests) | `tests/integration/` |
+| Repository gate | `bash scripts/check_repo_gate.sh` | L0 | pass | local, 2026-12-17 |
+| Unit tests (with tree extra) | `python3 -m pytest -q` | L1 | pass (258 passed, 6 skipped) | `tests/`; local run 2026-12-17 |
+| Offline integration tests | `python3 -m pytest tests/integration -q` | L1/L2 | pass (32 tests, 2026-12-17) | `tests/integration/` |
+| PiPER fixed-cell transfer draft recipe | `pytest -q tests/test_piper_fixed_cell_recipe.py` | L1/L3 mock | pass (2 tests: recipe load/plan determinism; mock supervised run binds `run_id`, session and per-step intent ids) | `recipes/piper-fixed-cell-transfer.yaml`; `tests/test_piper_fixed_cell_recipe.py` |
 | Contract pin | `tests/test_contract.py` against `jcheng-interfaces` v0.9.0 | L0/L1 | pass (manifest, recipes and tests use `>=0.9,<0.10` and the v0.9.0 hash) | `capability.yaml`; `tests/test_contract.py` |
 | Offline ArmPi Ultra × ore_sorting reference | `tests/integration/test_armpi_ore_sorting_reference.py` | L2 | pass (pinned device/scenario artifacts, capability match, plan, mock lease/stop, synthetic samples) | `docs/REFERENCE_INTEGRATION.md` |
 | Eight-case mock ore-sorting task | `tests/integration/test_ore_sorting_mock_task.py` | L2 | pass (8/8 expected classifications, one-stop failures, benchmark PASS/FAIL/INCONCLUSIVE discrimination) | `docs/ORE_SORTING_MOCK_TASK.md` |
@@ -66,6 +71,7 @@ Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.y
 | A legacy stop response records S1 only; S2 requires `backend_confirmed`; `physical_stop` is only `unverified`; a failed stop records no level | L1–L3 | `tests/test_stop_confirmation.py`; `evidence/20261126_stop_confirmation/` (real system mock gateway) |
 | `verify` audits a run record read-only: chain, terminal entry, stop levels; missing/tampered/incomplete exit 1; no network or store creation | L1 | `tests/test_audit.py`; `evidence/20261126_record_audit/` |
 | A hardware run requires `--target hardware`, L5 and a gateway advertising `hardware`; mismatches are refused before the lease or any submission | L1 | `tests/test_m4_target.py`; `evidence/20261127_m4_target/` |
+| The draft PiPER fixed-cell recipe loads and plans deterministically, and a mock-gateway supervised run binds the trial `run_id`, session and per-step intent ids; targets are placeholders only | L1/L3 mock | `tests/test_piper_fixed_cell_recipe.py`; `recipes/piper-fixed-cell-transfer.yaml` |
 
 ## 3. Not verified
 
@@ -82,6 +88,7 @@ Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.y
 | Live operator channel / resumption | Not implemented | WAITING is terminal; resumption is a new authorized run |
 | py_trees promotion | Optional extra; licence review open | Tree engine is not the default |
 | Operator authentication | Owned by `jcheng-studio` | This repository trusts the supplied authorization record |
+| PiPER fixed-cell recipe physical execution | Targets are placeholders; no calibration, site authorization or hardware session | The recipe is not a hardware program and yields no seat, grasp or transfer result |
 
 ## 4. Limitations
 
@@ -94,6 +101,10 @@ Main now pins `jcheng-interfaces` v0.9.0 (`sha256:e2688e93…`) in [capability.y
 - No motion authority and no e-stop. The system layer's stop latch is a software
   stop; the platform has no e-stop, brake, encoder or self-collision model.
 - Mock and fake-gateway results are never reported as hardware validation.
+- The PiPER fixed-cell transfer recipe is a draft placeholder bound to the
+  SCEN-01 declaration; it is not calibrated, not site-authorized and does not
+  execute on hardware. A physical seat verdict comes from the independent
+  perception witness, never from this recipe or gateway acceptance.
 
 ## 5. Sign-off
 
