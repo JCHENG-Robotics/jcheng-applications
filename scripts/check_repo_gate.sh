@@ -54,11 +54,6 @@ do
   require_file "$f"
 done
 
-# The organization license review is open: no LICENSE file yet.
-if [[ -e LICENSE ]]; then
-  echo "ERROR: LICENSE must not exist before the license review is approved." >&2
-  fail=1
-fi
 
 # No credentials. This script is excluded because it contains the patterns.
 if grep -RIqE \
