@@ -3,13 +3,13 @@
 #
 #   bash scripts/check_repo_gate.sh
 #
-# It looks at what git carries and touches no robot or device.
+# It looks at tracked files and at new files that are not ignored. It touches no robot or device.
 set -euo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
 fail() { printf 'GATE FAIL: %s\n' "$*" >&2; exit 1; }
 step() { printf '== %s\n' "$*"; }
-repo_files() { git -c core.quotePath=off ls-files --cached "$@"; }
+repo_files() { git -c core.quotePath=off ls-files --cached --others --exclude-standard "$@"; }
 
 step "secrets"
 rc=0
