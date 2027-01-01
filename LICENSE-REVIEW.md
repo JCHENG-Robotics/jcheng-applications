@@ -1,15 +1,14 @@
 # License review — jcheng-applications
 
-> Status: **pending** as of 2026-11-26.
-> No `LICENSE` file exists. This repository follows the organization rule that
-> no license is added before the review is signed off
-> (`.github/docs/license-review.md`).
+> Status: original code and documentation are **MIT** (owner decision,
+> 2027-01-01); see [LICENSE](LICENSE). The third-party questions in section 4
+> remain open.
 
 ## 1. Current facts
 
 | Item | Fact |
 |---|---|
-| `LICENSE` file | none |
+| `LICENSE` file | MIT, `Copyright (c) 2026 Kewei (Jericho) Cheng` |
 | Code in v0.1.0 | Python orchestration core, tests, a shell gate and documentation |
 | Runtime dependencies | `PyYAML` (MIT); optional `tree` extra: `py_trees==2.6.0` (BSD-3), `pydot==4.0.1`, `pyparsing==3.3.3` (MIT) |
 | Test dependencies | `pytest` (MIT) |
@@ -17,19 +16,14 @@
 | Model weights or datasets | none |
 | Ported code | none; the core is new |
 
-## 2. Decision recorded on 2026-11-26
+## 2. Decision
 
-The repository is created **without** a `LICENSE` file until the ecosystem
-review closes. Adding a license now would pre-empt the organization decision.
+MIT covers this repository's original code and documentation. Two points were
+not decided with it and remain open:
 
-The review must decide before the ecosystem reaches v1.0:
-
-1. The copyright holder and year for new repositories.
-2. Whether MIT is the intended license for application repositories, matching
-   the frozen `jcheng-manipulation` baseline.
-3. Whether recipes authored by operators are code or data for licensing and
+1. Whether recipes authored by operators are code or data for licensing and
    contribution purposes.
-4. How run reports and exported evidence are handled without implying they are
+2. How run reports and exported evidence are handled without implying they are
    covered by the repository license.
 
 ## 3. Third-party inventory
@@ -47,8 +41,8 @@ The review must decide before the ecosystem reaches v1.0:
 
 ## 4. Open questions
 
-- [ ] Confirm the copyright holder and year.
-- [ ] Confirm the intended license for application repositories.
+- [x] Confirm the copyright holder and year — `Kewei (Jericho) Cheng`, 2026.
+- [x] Confirm the intended license for application repositories — MIT.
 - [ ] Decide whether recipe files are code or data.
 - [ ] Decide whether `py_trees` 2.6.0 (BSD-3) is approved as the optional
       `tree` extra and whether a notice is required. It declares `pydot>=1.4`;
@@ -57,7 +51,7 @@ The review must decide before the ecosystem reaches v1.0:
       review; it is opt-in today.
 - [ ] Confirm that pydot 4.x is acceptable for py_trees 2.6 rendering; the
       tick path does not use it and rendering compatibility is untested.
-- [ ] Record the ecosystem-wide decision in `.github/docs/license-review.md`.
+- [x] Record the ecosystem-wide decision in `.github/docs/license-review.md`.
 
 ## 5. Related
 

@@ -218,5 +218,5 @@ DDS，也不自行执行运动。退出码：0 `SUCCEEDED`，1 `FAILED`/`ABORTED
 
 ## 许可证
 
-第三方与版权审查尚未完成；尚未添加 `LICENSE` 文件。见
+MIT，见 [LICENSE](LICENSE)。第三方依赖保留各自的许可证，清单见
 [LICENSE-REVIEW.md](LICENSE-REVIEW.md)。
