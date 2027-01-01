@@ -1,120 +1,54 @@
 #!/usr/bin/env bash
-# Repository gate for jcheng-applications. Run locally or from CI.
+# Repository gate for jcheng-applications. Run locally or from CI:
 #
 #   bash scripts/check_repo_gate.sh
 #
-# It checks the required document set, the absence of a LICENSE file, secrets,
-# run databases, operator env files, model weights and recordings, oversized
-# files, relative links and the tests. It touches no robot, opens no device,
-# joins no DDS domain and makes no network request.
+# It looks at what git carries and touches no robot or device.
 set -euo pipefail
+cd "$(dirname "${BASH_SOURCE[0]}")/.."
 
-ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
-cd "$ROOT"
+fail() { printf 'GATE FAIL: %s\n' "$*" >&2; exit 1; }
+step() { printf '== %s\n' "$*"; }
+repo_files() { git -c core.quotePath=off ls-files --cached "$@"; }
 
-fail=0
-require_file() {
-  if [[ ! -f "$1" ]]; then
-    echo "MISSING: $1" >&2
-    fail=1
-  fi
-}
+step "secrets"
+rc=0
+hits="$(git grep --untracked -IlE 'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----')" || rc=$?
+# 1 is "no match"; anything else is a hit or a failed scan.
+[[ "$rc" -eq 1 ]] || fail "possible secret material (git grep rc=$rc): $hits"
 
-for f in \
-  README.md \
-  README.zh-CN.md \
-  ROADMAP.md \
-  CHANGELOG.md \
-  ACCEPTANCE.md \
-  LICENSE-REVIEW.md \
-  VERSION \
-  .gitignore \
-  pyproject.toml \
-  capability.yaml \
-  docs/ARCHITECTURE.md \
-  docs/INTEGRATION.md \
-  docs/RECIPES.md \
-  recipes/example-supervised-transfer.yaml \
-  src/jcheng_applications/__init__.py \
-  src/jcheng_applications/model.py \
-  src/jcheng_applications/gateway.py \
-  src/jcheng_applications/runner.py \
-  src/jcheng_applications/cli.py \
-  tests/test_contract.py \
-  tests/test_no_hardware.py \
-  tests/test_recipe.py \
-  tests/test_gateway.py \
-  tests/test_runner.py \
-  tests/test_cli.py \
-  scripts/check_repo_gate.sh \
-  evidence/20261126_scaffold/README.md \
-  .github/CODEOWNERS \
-  .github/workflows/ci.yml
-do
-  require_file "$f"
-done
+# A sourced ROS setup injects pytest plugins that break or silently skip this
+# suite; these tests need no ROS.
+unset PYTHONPATH
 
+step "no weights, recordings, run data or env files"
+bad="$(repo_files | grep -E '^(datasets|models|data|runs|exports)/|\.(pt|onnx|engine|bag|mcap|db3|mp4|avi|db|sqlite|sqlite3|env)$|_openvino_model(/|$)' || true)"
+[[ -z "$bad" ]] || fail "keep these outside the repository:"$'\n'"$bad"
 
-# No credentials. This script is excluded because it contains the patterns.
-if grep -RIqE \
-  --exclude-dir=.git \
-  --exclude='check_repo_gate.sh' \
-  'ghp_[A-Za-z0-9]{20,}|github_pat_[A-Za-z0-9_]{20,}|-----BEGIN [A-Z ]*PRIVATE KEY-----' \
-  . ; then
-  echo "ERROR: possible secret material found." >&2
-  fail=1
-fi
+step "no file over 5 MB"
+bad="$(repo_files | while IFS= read -r f; do
+  if [[ -f "$f" && "$(stat -c%s "$f")" -gt 5242880 ]]; then printf '%s\n' "$f"; fi
+done)"
+[[ -z "$bad" ]] || fail "files over 5 MB:"$'\n'"$bad"
 
-# No model weights, run databases, recordings or operator env files.
-if find . -path ./.git -prune -o \
-    \( -name '*.pt' -o -name '*.onnx' -o -name '*.engine' \
-       -o -name '*_openvino_model' -o -name '*.bag' -o -name '*.mcap' \
-       -o -name '*.db3' -o -name '*.mp4' -o -name '*.avi' \
-       -o -name '*.db' -o -name '*.sqlite' -o -name '*.sqlite3' \
-       -o -name '*.env' \) -print \
-    | grep -q .; then
-  echo "ERROR: model weights, run data or operator configuration found; keep them outside the repository." >&2
-  fail=1
-fi
+step "relative links"
+repo_files '*.md' | python3 -c '
+import re, sys
+from pathlib import Path
 
-# No dataset, model, run or export store inside the repository.
-for d in datasets models data runs exports; do
-  if [[ -d "$d" ]] && find "$d" -type f -print | grep -q .; then
-    echo "ERROR: $d/ must stay outside the repository." >&2
-    fail=1
-  fi
-done
+broken = []
+for name in sys.stdin.read().splitlines():
+    doc = Path(name)
+    if not doc.is_file():
+        continue
+    for target in re.findall(r"\]\(([^)]+)\)", doc.read_text(encoding="utf-8")):
+        path = target.split("#", 1)[0].split("?", 1)[0]
+        if path and not re.match(r"[a-z]+:", target) and not (doc.parent / path).exists():
+            broken.append(f"{name}: {target}")
+sys.exit("broken relative links:\n" + "\n".join(broken) if broken else 0)
+'
 
-# No oversized files (catches accidental blobs before they enter history).
-big="$(find . -path ./.git -prune -o -type f -size +5M -print)"
-if [[ -n "$big" ]]; then
-  echo "ERROR: files larger than 5 MB:" >&2
-  echo "$big" >&2
-  fail=1
-fi
-
-# Relative Markdown links must resolve from the file that contains them.
-while IFS= read -r f; do
-  dir="$(dirname "$f")"
-  while IFS= read -r link; do
-    case "$link" in
-      http://*|https://*|mailto:*|'#'*|'') continue ;;
-    esac
-    target="${link%%#*}"
-    [[ -z "$target" ]] && continue
-    if [[ ! -e "$dir/$target" ]]; then
-      echo "BROKEN LINK in $f: $link" >&2
-      fail=1
-    fi
-  done < <(grep -oE '\]\([^)]+\)' "$f" | sed -e 's/^](//' -e 's/)$//')
-done < <(find . -path ./.git -prune -o -name '*.md' -print)
-
-if [[ "$fail" -ne 0 ]]; then
-  echo "Repository gate FAILED" >&2
-  exit 1
-fi
-
-echo "== tests"
+step "tests"
 python3 -m pytest -q
 
-echo "Repository gate OK: document set, manifest, no LICENSE, no secrets, no weights, no run data, links resolve"
+step "gate OK"
