@@ -102,8 +102,9 @@ def test_manifest_matches_m3_admission() -> None:
     }
 
 
-def test_no_license_before_review() -> None:
-    assert not (ROOT / "LICENSE").exists()
+def test_license_is_present() -> None:
+    lic = ROOT / "LICENSE"
+    assert lic.exists() and "MIT License" in lic.read_text(encoding="utf-8")
     text = (ROOT / "LICENSE-REVIEW.md").read_text(encoding="utf-8")
     assert "Status: **pending**" in text
 
